@@ -1,0 +1,20 @@
+{
+	"id": "study-notes",
+	"title": "Study notes",
+	"description": "Topic, key ideas, open questions and a one sentence summary.",
+	"tags": ["study", "notes"],
+	"background": "Grid",
+	"pageTitle": "Notes, {{date:d MMM}}",
+	"blocks": [
+		{ "type": "heading", "text": "Topic" },
+		{ "type": "text" },
+		{ "type": "heading", "text": "Key ideas" },
+		{ "type": "bullet" },
+		{ "type": "bullet" },
+		{ "type": "bullet" },
+		{ "type": "heading", "text": "Questions" },
+		{ "type": "bullet" },
+		{ "type": "heading", "text": "Summary in one sentence" },
+		{ "type": "text" }
+	]
+}

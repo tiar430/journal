@@ -1,0 +1,13 @@
+{
+	"id": "gratitude",
+	"extends": "guided-base",
+	"title": "Gratitude",
+	"description": "Three gentle prompts to notice what went right.",
+	"tags": ["gratitude", "journal"],
+	"background": "Sage",
+	"prompts": [
+		"Three things I am grateful for",
+		"Someone who made today easier",
+		"A small moment I want to remember"
+	]
+}

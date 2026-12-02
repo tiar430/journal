@@ -1,0 +1,16 @@
+{
+  "id": "idea-capture",
+  "title": "Idea capture",
+  "description": "Catch an idea before it fades, with one next step.",
+  "tags": ["ideas", "notes"],
+  "background": "Dots",
+  "pageTitle": "Idea, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "The idea" },
+    { "type": "text" },
+    { "type": "heading", "text": "Why it is interesting" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Next step" },
+    { "type": "check" }
+  ]
+}

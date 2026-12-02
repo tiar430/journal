@@ -1,0 +1,17 @@
+{
+	"id": "morning-routine",
+	"title": "Morning routine",
+	"description": "Five small steps you tick off before the day pulls you in.",
+	"tags": ["routine", "morning"],
+	"background": "Plain",
+	"pageTitle": "Morning, {{date:d MMM}}",
+	"blocks": [
+		{ "type": "heading", "text": "Before the phone" },
+		{ "type": "check", "text": "Glass of water" },
+		{ "type": "check", "text": "Open the curtains" },
+		{ "type": "check", "text": "Stretch for 5 minutes" },
+		{ "type": "heading", "text": "Set up the day" },
+		{ "type": "check", "text": "Read today's Top 3" },
+		{ "type": "check", "text": "Pack what I need for later" }
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"id": "adhd-daily",
+	"title": "ADHD daily",
+	"description": "One thing that matters, the smallest next step, and a place to park every stray thought.",
+	"tags": ["daily", "adhd", "focus"],
+	"background": "Sage",
+	"pageTitle": "{{date}}",
+	"blocks": [
+		{ "type": "heading", "text": "The one thing that matters today" },
+		{ "type": "check" },
+		{ "type": "heading", "text": "Smallest next step" },
+		{ "type": "text", "text": "If I only do 10 minutes, I will" },
+		{ "type": "heading", "text": "Parking lot" },
+		{ "type": "bullet" },
+		{ "type": "bullet" },
+		{ "type": "divider" },
+		{ "type": "heading", "text": "Done list" },
+		{ "type": "check" }
+	]
+}

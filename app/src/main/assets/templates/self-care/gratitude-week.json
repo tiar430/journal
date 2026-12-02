@@ -1,0 +1,8 @@
+{
+  "id": "gratitude-week",
+  "extends": "gratitude",
+  "title": "Gratitude week",
+  "description": "The gratitude page once a week instead of every day.",
+  "tags": ["gratitude", "weekly"],
+  "pageTitle": "Gratitude, week {{week}}"
+}

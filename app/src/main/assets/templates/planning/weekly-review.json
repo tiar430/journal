@@ -1,0 +1,14 @@
+{
+  "id": "weekly-review",
+  "extends": "guided-base",
+  "title": "Weekly review",
+  "description": "Look back at the week and choose the focus for the next one.",
+  "tags": ["weekly", "review"],
+  "background": "Ruled",
+  "pageTitle": "Review, week {{week}}",
+  "prompts": [
+    "What did I finish this week?",
+    "What slipped, and why?",
+    "The one focus for next week"
+  ]
+}

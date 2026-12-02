@@ -1,0 +1,48 @@
+package com.tiar.journal.data.repo
+
+import com.tiar.journal.data.SortKey
+import com.tiar.journal.data.db.NotebookDao
+import com.tiar.journal.data.db.NotebookEntity
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import java.util.UUID
+
+enum class CoverStyle { Ink, Sage, Rose, Brass, Linen }
+
+// What screens see. No Room annotations, no sync column.
+data class Notebook(
+	val id: String,
+	val title: String,
+	val cover: CoverStyle,
+	val createdAt: Long,
+)
+
+// The only class that talks to NotebookDao. Screens and ViewModels go through here.
+class NotebookRepository(private val dao: NotebookDao) {
+	fun observeNotebooks(): Flow<List<Notebook>> =
+		dao.observeAll().map { rows -> rows.map { it.toNotebook() } }
+	fun observeNotebook(id: String): Flow<Notebook?> =
+		dao.observeById(id).map { it?.toNotebook() }
+	suspend fun createNotebook(title: String, cover: CoverStyle): String {
+		val now = System.currentTimeMillis()
+		val id = UUID.randomUUID().toString()
+		dao.insert(
+			NotebookEntity(
+				id = id,
+				title = title.trim(),
+				coverStyle = cover.name,
+				sortKey = SortKey.between(dao.lastSortKey(), null),
+				createdAt = now,
+				updatedAt = now,
+			),
+		)
+		return id
+	}
+}
+
+private fun NotebookEntity.toNotebook() = Notebook(
+	id = id,
+	title = title,
+	cover = CoverStyle.entries.firstOrNull { it.name == coverStyle } ?: CoverStyle.Ink,
+	createdAt = createdAt,
+)

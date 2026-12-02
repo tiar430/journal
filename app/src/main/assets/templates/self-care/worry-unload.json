@@ -1,0 +1,14 @@
+{
+  "id": "worry-unload",
+  "extends": "guided-base",
+  "title": "Worry unload",
+  "description": "Write the worry down, sort what you can control, pick one small step.",
+  "tags": ["worry", "reflection"],
+  "background": "Sage",
+  "pageTitle": "Unload, {{date:d MMM}}",
+  "prompts": [
+    "What is worrying me?",
+    "What part of it can I control?",
+    "One small step I can take today"
+  ]
+}

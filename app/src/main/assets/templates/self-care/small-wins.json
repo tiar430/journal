@@ -1,0 +1,14 @@
+{
+  "id": "small-wins",
+  "extends": "guided-base",
+  "title": "Small wins",
+  "description": "Collect the small things you got done, they add up.",
+  "tags": ["wins", "adhd", "journal"],
+  "background": "Dots",
+  "pageTitle": "Wins, {{date:d MMM}}",
+  "prompts": [
+    "Something I finished",
+    "Something I started",
+    "Something I handled better than last time"
+  ]
+}
