@@ -33,7 +33,6 @@ data class BlockEntity(
     val type: String,
     val text: String,
     val checked: Boolean = false,
-	// Bold, Italic, Underline and Highlight ranges, for example B:0:5,I:3:9
     @ColumnInfo(defaultValue = "") val marks: String = "",
     val updatedAt: Long,
     val deletedAt: Long? = null,

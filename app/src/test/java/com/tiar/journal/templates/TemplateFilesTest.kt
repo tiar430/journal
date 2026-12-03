@@ -73,7 +73,7 @@ class TemplateFilesTest {
     @Test
     fun brokenFilesAreReported() {
         val broken = listOf(
-            TemplateLibrary.Source("planning", "a.json", """{ "id": "a", "title": "Typo", "blocks": [] }"""),
+            TemplateLibrary.Source("planning", "a.json", """{ "id": "a", "titel": "Typo", "blocks": [] }"""),
             TemplateLibrary.Source("planning", "b.json", """{ "id": "b", "title": "B", "blocks": [ { "type": "table" } ] }"""),
             TemplateLibrary.Source("planning", "c.json", """{ "id": "c", "extends": "missing" }"""),
             TemplateLibrary.Source("planning", "d.json", """{ "id": "d", "title": "D", "blocks": [ { "type": "heading", "text": "{{weekday:8}}" } ] }"""),
@@ -83,7 +83,7 @@ class TemplateFilesTest {
         val problems = TemplateLibrary.load(broken).problems
         problems.forEach(::println)
         assertEquals(6, problems.size)
-        assertTrue(problems.any { "title" in it })
+        assertTrue(problems.any { "titel" in it })
         assertTrue(problems.any { "table" in it })
         assertTrue(problems.any { "missing" in it })
         assertTrue(problems.any { "1 to 7" in it })

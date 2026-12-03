@@ -59,3 +59,13 @@ dependencies {
 
 	testImplementation(libs.junit)
 }
+
+// Show the full failure message of a test in the terminal, not only the line number.
+tasks.withType<Test>().configureEach {
+	// The template test reads these files, so a change to them must rerun the test.
+	inputs.dir("src/main/assets/templates")
+	testLogging {
+		events("failed")
+		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+	}
+}

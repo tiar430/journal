@@ -138,7 +138,7 @@ private fun DayCell(
 		else -> colors.inkSoft.copy(alpha = 0.4f)
 	}
 	Column(
-		modifier = Modifier
+		modifier = modifier
 			.height(54.dp)
 			.clickable(interactionSource = null, indication = null, onClick = onClick)
 			.semantics {

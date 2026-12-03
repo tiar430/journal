@@ -169,6 +169,17 @@ fun PageEditorScreen(pageId: String, onBack: () -> Unit) {
         }
 
         AnimatedVisibility(
+        	visible = showPaper,
+        	enter = fadeIn() + expandVertically(),
+        	exit = fadeOut() + shrinkVertically(),
+        ) {
+        	PaperPicker(
+        		selected = viewModel.background,
+        		onPick = viewModel::changeBackground,
+        	)
+        }
+
+        AnimatedVisibility(
             visible = showPaper,
             enter = fadeIn() + expandVertically(),
             exit = fadeOut() + shrinkVertically(),

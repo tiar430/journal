@@ -11,6 +11,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -44,7 +45,8 @@ import com.tiar.journal.designsystem.Space
 @Composable
 fun EditorToolbar(viewModel: PageEditorViewModel, onAddPhoto: () -> Unit, modifier: Modifier = Modifier) {
     val focused = viewModel.blocks.firstOrNull { it.id == viewModel.focusedId }
-    val canFormat = focused != null && focused.type.hasText
+    val stickerMode = viewModel.selectedSticker != null
+    val canFormat = focused != null && focused.type.hasText && !stickerMode
 
     Column(
         modifier = modifier,
@@ -58,8 +60,29 @@ fun EditorToolbar(viewModel: PageEditorViewModel, onAddPhoto: () -> Unit, modifi
         ) {
             if (focused != null) FormatRow(focused, viewModel)
         }
-        BlockRowTools(viewModel, focused?.type, onAddPhoto)
+        if (stickerMode) {
+        	StickerTools(viewModel)
+        } else {
+        	BlockRowTools(viewModel, focused?.type, onAddPhoto)
+        }
     }
+}
+
+// While a sticker is selected, the block tools make room for these.
+@Composable
+private fun StickerTools(viewModel: PageEditorViewModel) {
+	val colors = JournalTheme.colors
+	ToolPanel {
+		Box(Modifier.height(40.dp).padding(horizontal = Space.sm), contentAlignment = Alignment.Center) {
+			BasicText("Drag, pinch, twist", style = JournalTheme.type.caption.copy(color = colors.inkSoft))
+		}
+		ToolButton("Delete sticker", selected = false, onClick = viewModel::deleteSticker) {
+			JournalIcon(IconKind.Trash, colors.inkSoft, size = 20.dp)
+		}
+		ToolButton("Done", selected = false, onClick = { viewModel.selectSticker(null) }) {
+			JournalIcon(IconKind.Task, colors.brass, size = 22.dp)
+		}
+	}
 }
 
 @Composable

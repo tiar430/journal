@@ -1,10 +1,12 @@
 package com.tiar.journal.calendar
 
 import com.tiar.journal.data.repo.AgendaInput
+import com.tiar.journal.reminders.ReminderRule
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.YearMonth
 import java.util.Locale
@@ -29,5 +31,14 @@ class CalendarLogicTest {
 		assertEquals(null to "Pay electricity", AgendaInput.parse("Pay electricity"))
 		assertEquals(null to "25:00 party", AgendaInput.parse("25:00 party"))
 		assertEquals(null to "9:30", AgendaInput.parse("9:30"))
+	}
+
+	@Test
+	fun reminderTimes() {
+		val day = LocalDate.of(2026, 12, 2)
+		assertEquals(LocalDateTime.of(2026, 12, 2, 9, 20), ReminderRule.timeFor(day, LocalTime.of(9, 30)))
+		assertEquals(LocalDateTime.of(2026, 12, 2, 8, 0), ReminderRule.timeFor(day, null))
+		// 10 minutes before 00:05 is the evening before
+		assertEquals(LocalDateTime.of(2026, 12, 1, 23, 55), ReminderRule.timeFor(day, LocalTime.of(0, 5)))
 	}
 }

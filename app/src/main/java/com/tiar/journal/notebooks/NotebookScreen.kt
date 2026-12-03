@@ -61,7 +61,6 @@ import java.util.Locale
 class NotebookViewModel(
     private val notebookId: String,
     notebooks: NotebookRepository,
-    // private val pages: PageRepository,
     pages: PageRepository,
 ) : ViewModel() {
 
@@ -70,8 +69,6 @@ class NotebookViewModel(
 
     val pageList: StateFlow<List<PageSummary>?> = pages.observePages(notebookId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
-
-    // suspend fun createPage(): String = pages.createPage(notebookId)
 }
 
 // One notebook opened: its cover color, its name and its pages, newest first.
@@ -89,7 +86,6 @@ fun NotebookScreen(
     }
     val notebook by viewModel.notebook.collectAsStateWithLifecycle()
     val pages by viewModel.pageList.collectAsStateWithLifecycle()
-    // val scope = rememberCoroutineScope()
     val colors = JournalTheme.colors
     val type = JournalTheme.type
 
@@ -143,7 +139,6 @@ fun NotebookScreen(
                     Spacer(Modifier.height(Space.xl))
                     PillButton(
                         text = "New page",
-                        // onClick = { scope.launch { onOpenPage(viewModel.createPage()) } },
                         onClick = onNewPage,
                         modifier = Modifier.fillMaxWidth(),
                     )
