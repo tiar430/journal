@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -25,6 +26,7 @@ enum class IconKind {
 	Calendar,
 	Divider,
 	Grip,
+	Lock,
 	Notebook,
 	Page,
 	Paper,
@@ -37,6 +39,7 @@ enum class IconKind {
 	Templates,
 	Today,
 	Trash,
+	Unlock,
 }
 
 // Thin line icons drawn on a 24 x 24 grid, so they scale to any size.
@@ -225,6 +228,19 @@ fun JournalIcon(
 					lineTo(u(15.5f), u(7f))
 				}
 				drawPath(head, tint, style = outline)
+			}
+
+			IconKind.Lock, IconKind.Unlock -> {
+				// A padlock. Unlock leaves the right side of the shackle out of the body.
+				drawRoundRect(tint, Offset(u(5f), u(10.5f)), Size(u(14f), u(10f)), CornerRadius(u(2f)), style = outline)
+				val shackle = Path().apply {
+					moveTo(u(8f), u(10.5f))
+					lineTo(u(8f), u(7.5f))
+					arcTo(Rect(u(8f), u(3.5f), u(16f), u(11.5f)), 180f, 180f, false)
+					if (kind == IconKind.Lock) lineTo(u(16f), u(10.5f))
+				}
+				drawPath(shackle, tint, style = outline)
+				drawCircle(tint, radius = u(1.3f), center = Offset(u(12f), u(15.5f)))
 			}
 			
 			IconKind.Search -> {

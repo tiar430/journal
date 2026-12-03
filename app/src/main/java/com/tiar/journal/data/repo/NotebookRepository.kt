@@ -15,6 +15,7 @@ data class Notebook(
 	val title: String,
 	val cover: CoverStyle,
 	val createdAt: Long,
+	val locked: Boolean,
 )
 
 // The only class that talks to NotebookDao. Screens and ViewModels go through here.
@@ -23,6 +24,13 @@ class NotebookRepository(private val dao: NotebookDao) {
 		dao.observeAll().map { rows -> rows.map { it.toNotebook() } }
 	fun observeNotebook(id: String): Flow<Notebook?> =
 		dao.observeById(id).map { it?.toNotebook() }
+
+	fun observeNotebookOfPage(pageId: String): Flow<Notebook?> =
+		dao.observeForPage(pageId).map { it?.toNotebook() }
+	suspend fun setLocked(id: String, locked: Boolean) {
+		dao.setLocked(id, locked, System.currentTimeMillis())
+	}
+		
 	suspend fun createNotebook(title: String, cover: CoverStyle): String {
 		val now = System.currentTimeMillis()
 		val id = UUID.randomUUID().toString()
@@ -45,4 +53,5 @@ private fun NotebookEntity.toNotebook() = Notebook(
 	title = title,
 	cover = CoverStyle.entries.firstOrNull { it.name == coverStyle } ?: CoverStyle.Ink,
 	createdAt = createdAt,
+	locked = isLocked,
 )

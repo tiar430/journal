@@ -1,5 +1,6 @@
 package com.tiar.journal.notebooks
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +25,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +55,7 @@ import com.tiar.journal.designsystem.PillButton
 import com.tiar.journal.designsystem.Pressable
 import com.tiar.journal.designsystem.Space
 import com.tiar.journal.photos.PhotoImage
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -60,7 +66,7 @@ import java.util.Locale
 
 class NotebookViewModel(
     private val notebookId: String,
-    notebooks: NotebookRepository,
+    private val notebooks: NotebookRepository,
     pages: PageRepository,
 ) : ViewModel() {
 
@@ -69,6 +75,10 @@ class NotebookViewModel(
 
     val pageList: StateFlow<List<PageSummary>?> = pages.observePages(notebookId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	fun setLocked(locked: Boolean) {
+		viewModelScope.launch { notebooks.setLocked(notebookId, locked) }
+	}
 }
 
 // One notebook opened: its cover color, its name and its pages, newest first.
@@ -89,8 +99,29 @@ fun NotebookScreen(
     val colors = JournalTheme.colors
     val type = JournalTheme.type
 
+    val activity = LocalActivity.current
+    val scope = rememberCoroutineScope()
+    var notice by remember { mutableStateOf<String?>(null) }
+
     val book = notebook ?: return
     val list = pages ?: return
+
+    // Turning the lock on or off asks for your fingerprint or screen lock first.
+    val toggleLock: () -> Unit = toggle@{
+    	val lock = app.container.lock
+    	if (!lock.available()) {
+    		notice = "Set a screen lock in Android Settings first, then lock this notebook."
+    		return@toggle
+    	}
+    	if (activity == null) return@toggle
+    	val lockNow = !book.locked
+    	scope.launch {
+    		if (lock.confirm(activity, book.id, if (lockNow) "Lock ${book.title}" else "Remove the lock")) {
+    			viewModel.setLocked(lockNow)
+    			notice = if (lockNow) "Locked. After a minute away it asks for your fingerprint again." else null
+    		}
+    	}
+    }
 
     Box(
         modifier = Modifier
@@ -110,31 +141,38 @@ fun NotebookScreen(
         ) {
             item(key = "header") {
                 Column {
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clickable(interactionSource = null, indication = null, onClick = onBack)
-                            .semantics { contentDescription = "Back" },
-                        contentAlignment = Alignment.CenterStart,
-                    ) {
-                        JournalIcon(IconKind.Back, colors.ink, size = 22.dp)
-                    }
-                    Spacer(Modifier.height(Space.md))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                	Row(Modifier.fillMaxWidth()) {
+                    	Box(
+                        	modifier = Modifier
+                            	.size(44.dp)
+                            	.clickable(interactionSource = null, indication = null, onClick = onBack)
+                            	.semantics { contentDescription = "Back" },
+                        	contentAlignment = Alignment.CenterStart,
+                    	) {
+                        	JournalIcon(IconKind.Back, colors.ink, size = 22.dp)
+                    	}
+                    	Spacer(Modifier.weight(1f))
                         Box(
-                            Modifier
-                                .size(width = 6.dp, height = 44.dp)
-                                .clip(RoundedCornerShape(3.dp))
-                                .background(coverColors(book.cover).fill),
-                        )
-                        Spacer(Modifier.width(Space.md))
-                        Column(Modifier.weight(1f)) {
-                            BasicText(book.title, style = type.display.copy(color = colors.ink), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            BasicText(
-                                text = if (list.size == 1) "1 page" else "${list.size} pages",
-                                style = type.body.copy(color = colors.inkSoft),
-                            )
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clickable(interactionSource = null, indication = null, onClick = toggleLock)
+                                .semantics { contentDescription = if (book.locked) "Remove lock" else "Lock notebook" },
+						contentAlignment = Alignment.CenterEnd,
+                        ) {
+                        	JournalIcon(
+                        		if (book.locked) IconKind.Lock else IconKind.Unlock,
+                        		if (book.locked) colors.brass else colors.ink,
+                        		size = 22.dp,
+                        	)
                         }
+					}
+                    Spacer(Modifier.width(Space.md))
+                    Column(Modifier.weight(1f)) {
+						BasicText(book.title, style = type.display.copy(color = colors.ink), maxLines = 2, overflow = TextOverflow.Ellipsis)
+						BasicText(
+							text = if (list.size == 1) "1 page" else "${list.size} pages",
+							style = type.body.copy(color = colors.inkSoft),
+						)
                     }
                     Spacer(Modifier.height(Space.xl))
                     PillButton(
@@ -142,6 +180,10 @@ fun NotebookScreen(
                         onClick = onNewPage,
                         modifier = Modifier.fillMaxWidth(),
                     )
+                    notice?.let {
+                    	Spacer(Modifier.height(Space.sm))
+                    	BasicText(it, style = type.caption.copy(color = colors.inkSoft))
+                    }
                     Spacer(Modifier.height(Space.md))
                 }
             }

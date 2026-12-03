@@ -41,6 +41,8 @@ import com.tiar.journal.designsystem.PaperSurface
 import com.tiar.journal.designsystem.Space
 import com.tiar.journal.editor.PageEditorScreen
 import com.tiar.journal.home.HomeScreen
+import com.tiar.journal.lock.NotebookGate
+import com.tiar.journal.lock.PageGate
 import com.tiar.journal.notebooks.NotebookScreen
 import com.tiar.journal.notebooks.NotebooksScreen
 import com.tiar.journal.templates.TemplatePickerScreen
@@ -105,13 +107,15 @@ fun AppShell() {
                         )
                     }
                     entry<NotebookRoute> { key ->
-                        NotebookScreen(
-                            notebookId = key.notebookId,
-                            contentPadding = screenPadding,
-                            onOpenPage = { id -> backStack.add(PageRoute(id)) },
-                            onNewPage = { backStack.add(TemplatePickerRoute(key.notebookId)) },
-                            onBack = { backStack.removeLastOrNull() },
-                        )
+                    	NotebookGate(key.notebookId, onBack = { backStack.removeLastOrNull() }) {
+                        	NotebookScreen(
+                            	notebookId = key.notebookId,
+                            	contentPadding = screenPadding,
+                            	onOpenPage = { id -> backStack.add(PageRoute(id)) },
+                            	onNewPage = { backStack.add(TemplatePickerRoute(key.notebookId)) },
+                            	onBack = { backStack.removeLastOrNull() },
+                        	)
+                        }
                     }
                     entry<TemplatePickerRoute> { key ->
                     	TemplatePickerScreen(
@@ -126,10 +130,12 @@ fun AppShell() {
                     	)
                     }
                     entry<PageRoute> { key ->
-                        PageEditorScreen(
-                            pageId = key.pageId,
-                            onBack = { backStack.removeLastOrNull() },
-                        )
+                    	PageGate(key.pageId, onBack = { backStack.removeLastOrNull() }) {
+                        	PageEditorScreen(
+                            	pageId = key.pageId,
+                            	onBack = { backStack.removeLastOrNull() },
+                        	)
+                        }
                     }
                     entry<TemplatesRoute> {
                     	TemplatesScreen(

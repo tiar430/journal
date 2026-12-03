@@ -8,6 +8,7 @@ import com.tiar.journal.data.repo.NotebookRepository
 import com.tiar.journal.data.repo.PageRepository
 import com.tiar.journal.data.repo.StickerRepository
 import com.tiar.journal.export.PageExporter
+import com.tiar.journal.lock.NotebookLock
 import com.tiar.journal.photos.PhotoStore
 import com.tiar.journal.reminders.ReminderNotifications
 import com.tiar.journal.reminders.ReminderScheduler
@@ -22,6 +23,7 @@ class AppContainer(context: Context) {
 	val photos = PhotoStore(context)
 	val stickers = StickerRepository(database.stickerDao())
 	val exporter = PageExporter(context, photos)
+	val lock = NotebookLock(context)
 	val reminders = ReminderScheduler(context)
 	val calendar = CalendarRepository(database.agendaDao(), database.pageDao(), reminders)
 }

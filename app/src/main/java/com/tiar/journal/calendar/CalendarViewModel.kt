@@ -70,7 +70,7 @@ class CalendarViewModel(
 
 	// A daily page for the selected day, in your first notebook. Null when you have no notebook yet.
 	suspend fun writeDailyPage(): String? {
-		val notebook = notebooks.observeNotebooks().first().firstOrNull() ?: return null
+		val notebook = notebooks.observeNotebooks().first().firstOrNull { !it.locked } ?: return null
 		val daily = templates.all().firstOrNull { it.id == DAILY_TEMPLATE } ?: return null
 		val date = selected.value
 		return pages.createFromTemplate(notebook.id, daily, today = date, pinTo = date)

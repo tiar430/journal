@@ -85,7 +85,7 @@ fun CalendarScreen(contentPadding: PaddingValues, onOpenPage: (String) -> Unit) 
     val writePage: () -> Unit = {
         scope.launch {
             val id = viewModel.writeDailyPage()
-            if (id != null) onOpenPage(id) else notice = "Make a notebook first, the daily page goes into your first notebook."
+            if (id != null) onOpenPage(id) else notice = "The daily page goes into your first notebook without a lock. Make one in Notebooks first."
         }
     }
 

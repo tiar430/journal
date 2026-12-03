@@ -29,6 +29,7 @@ interface PageDao {
     fun observePages(notebookId: String): Flow<List<PageWithPreview>>
 
     // A page belongs to ites pinned date, or else to the local day it was created.
+    // Pages in a locked notebook stay out of the calendar, here nad in the counts below.
     @Query("""
     	SELECT page.*, (SELECT block.text FROM block 
     		WHERE block.pageId = page.id AND block.deletedAt IS NULL AND block.text != ''
@@ -40,6 +41,7 @@ interface PageDao {
     	FROM page
     	WHERE page.deletedAt IS NULL
     		AND COALESCE(page.date, date(page.createdAt / 1000, 'unixepoch', 'localtime')) = :day
+    		AND page.notebookId NOT IN (SELECT id FROM notebook WHERE isLocked = 1)
     	ORDER BY page.createdAt
     """)
     fun observePagesOn(day: String): Flow<List<PageWithPreview>>
@@ -50,6 +52,7 @@ interface PageDao {
     	FROM page
     	WHERE deletedAt IS NULL
     		AND COALESCE(date, date(createdAt / 1000, 'unixepoch', 'localtime')) BETWEEN :from AND :to
+    		AND notebookId NOT IN (SELECT id FROM notebook WHERE isLocked = 1)
     	GROUP BY 1
     """)
     fun observePageCounts(from: String, to: String): Flow<List<DayCount>>

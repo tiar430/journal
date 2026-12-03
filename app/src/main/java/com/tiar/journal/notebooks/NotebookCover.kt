@@ -25,6 +25,8 @@ import com.tiar.journal.data.repo.CoverStyle
 import com.tiar.journal.data.repo.Notebook
 import com.tiar.journal.designsystem.CoverColors
 import com.tiar.journal.designsystem.CoverPalette
+import com.tiar.journal.designsystem.IconKind
+import com.tiar.journal.designsystem.JournalIcon
 import com.tiar.journal.designsystem.JournalTheme
 import com.tiar.journal.designsystem.Space
 import java.time.Instant
@@ -72,6 +74,9 @@ fun NotebookCover(notebook: Notebook, modifier: Modifier = Modifier) {
 				overflow = TextOverflow.Ellipsis,
 				modifier = Modifier.align(Alignment.BottomStart),
 			)
+			if (notebook.locked) {
+				JournalIcon(IconKind.Lock, cover.title, modifier = Modifier.align(Alignment.TopEnd), size = 20.dp)
+			}
 		}
 		Spacer(Modifier.height(Space.sm))
 		BasicText(
