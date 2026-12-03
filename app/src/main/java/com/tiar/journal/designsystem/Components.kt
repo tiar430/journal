@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -82,21 +84,26 @@ fun PillButton(
 fun BrassOrnament(modifier: Modifier = Modifier) {
 	val brass = JournalTheme.colors.brass
 	Canvas(modifier.size(width = 72.dp, height = 12.dp)) {
-		val stroke = 1.dp.toPx()
-		val d = 4.dp.toPx()
-		val cx = size.width / 2
-		val cy = size.height / 2
-		drawLine(brass, Offset(0f, cy), Offset(cx - d * 2, cy), stroke)
-		drawLine(brass, Offset(cx + d * 2, cy), Offset(size.width, cy), stroke)
-		val diamond = Path().apply {
-			moveTo(cx, cy - d)
-			lineTo(cx + d, cy)
-			lineTo(cx, cy + d)
-			lineTo(cx - d, cy)
-			close()
-		}
-		drawPath(diamond, brass)
+		drawBrassOrnament(brass)
 	}
+}
+
+// A brass line with a diamond in the middle, fillinf the space it gets. The export draws it too.
+fun DrawScope.drawBrassOrnament(brass: Color) {
+	val stroke = 1.dp.toPx()
+	val d = 4.dp.toPx()
+	val cx = size.width / 2
+	val cy = size.height / 2
+	drawLine(brass, Offset(0f, cy), Offset(cx - d * 2, cy), stroke)
+	drawLine(brass, Offset(cx + d * 2, cy), Offset(size.width, cy), stroke)
+	val diamond = Path().apply {
+		moveTo(cx, cy - d)
+		lineTo(cx + d, cy)
+		lineTo(cx, cy + d)
+		lineTo(cx - d, cy)
+		close()
+	}
+	drawPath(diamond, brass)
 }
 
 // Fades content in and lifts it 24 dp. A higher order starts a little later.

@@ -20,6 +20,7 @@ import com.tiar.journal.data.repo.Sticker
 import com.tiar.journal.data.repo.StickerKind
 import com.tiar.journal.data.repo.StickerRepository
 import com.tiar.journal.designsystem.PageBackground
+import com.tiar.journal.export.PrintPage
 import com.tiar.journal.photos.PhotoStore
 import kotlin.math.abs
 import kotlinx.coroutines.NonCancellable
@@ -297,6 +298,9 @@ class PageEditorViewModel(
     	stickers.removeAll { it.id == selectedSticker }
     	selectSticker(null)
     }
+
+    // A copy of the page as it is on screen now, for an export.
+    fun printPage() = PrintPage(title.text.toString(), background, blocks.map { it.toBlock() }, stickers.map { it.toSticker() })
 
     // The page background is saved at once, it is a single tap.
     fun changeBackground(choice: PageBackground) {

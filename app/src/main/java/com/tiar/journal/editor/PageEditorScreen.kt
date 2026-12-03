@@ -51,10 +51,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.Lifecycle
@@ -68,6 +70,7 @@ import com.tiar.journal.designsystem.PageBackground
 import com.tiar.journal.designsystem.Space
 import com.tiar.journal.designsystem.pagePattern
 import com.tiar.journal.designsystem.pageTint
+import com.tiar.journal.export.ShareRow
 import com.tiar.journal.stickers.StickerLayer
 import com.tiar.journal.stickers.StickerTray
 import kotlinx.coroutines.delay
@@ -96,11 +99,13 @@ fun PageEditorScreen(pageId: String, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     val titleEnter = remember { EnterToSplit { _, tail -> scope.launch { viewModel.onTitleEnter(tail) } } }
     val drag = remember { BlockDrag() }
-    var showPaper by rememberSaveable { mutableStateOf(false) }
-    var showStickers by rememberSaveable { mutableStateOf(false) }
+    var panel by rememberSaveable { mutableStateOf(TopPanel.None) }
     val scroll = rememberScrollState()
     var pageWidth by remember { mutableIntStateOf(0) }
     val focus = LocalFocusManager.current
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    var sharing by remember { mutableStateOf(false) }
 
     // The system photo picker. It needs no permission: the app can read only the photo you pick.
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -137,27 +142,21 @@ fun PageEditorScreen(pageId: String, onBack: () -> Unit) {
             if (viewModel.loaded) {
                 val date = Instant.ofEpochMilli(viewModel.createdAt).atZone(ZoneId.systemDefault()).toLocalDate()
                 BasicText(
-                    text = date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault())),
+                    text = date.format(DateTimeFormatter.ofPattern("EEE, d MMM", Locale.getDefault())),
                     style = type.caption.copy(color = colors.inkSoft),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
             }
-            TopButton(
-            	"Paper",
-            	onClick = {
-            		showPaper = !showPaper
-            		showStickers = false
-            	},
-            ) {
-            	JournalIcon(IconKind.Paper, if (showPaper) colors.brass else colors.ink, size = 20.dp)
+            TopButton("Paper", onClick = { panel = panel.toggle(TopPanel.Paper) }) {
+            	JournalIcon(IconKind.Paper, if (panel == TopPanel.Paper) colors.brass else colors.ink, size = 20.dp)
             }
-            TopButton(
-            	"Stickers",
-            	onClick = {
-            		showStickers = !showStickers
-            		showPaper = false
-            	},
-            ) {
-            	JournalIcon(IconKind.Sticker, if (showStickers) colors.brass else colors.ink, size = 20.dp)
+            TopButton("Stickers", onClick = { panel = panel.toggle(TopPanel.Stickers) }) {
+            	JournalIcon(IconKind.Sticker, if (panel == TopPanel.Stickers) colors.brass else colors.ink, size = 20.dp)
+            }
+            TopButton("Share", onClick = { panel = panel.toggle(TopPanel.Share) }) {
+            	JournalIcon(IconKind.Share, if (panel == TopPanel.Share) colors.brass else colors.ink, size = 20.dp)
             }
             
             DeleteButton(onDelete = {
@@ -169,7 +168,7 @@ fun PageEditorScreen(pageId: String, onBack: () -> Unit) {
         }
 
         AnimatedVisibility(
-        	visible = showPaper,
+        	visible = panel == TopPanel.Paper,
         	enter = fadeIn() + expandVertically(),
         	exit = fadeOut() + shrinkVertically(),
         ) {
@@ -180,15 +179,36 @@ fun PageEditorScreen(pageId: String, onBack: () -> Unit) {
         }
 
         AnimatedVisibility(
-            visible = showPaper,
+            visible = panel == TopPanel.Stickers,
             enter = fadeIn() + expandVertically(),
             exit = fadeOut() + shrinkVertically(),
         ) {
         	StickerTray(onPick = { kind ->
-        		showStickers = false
+        		panel = TopPanel.None
         		focus.clearFocus()
         		val middle = scroll.value + scroll.viewportSize * 0.4f
         		viewModel.addSticker(kind, if (pageWidth > 0) middle / pageWidth else 0.5f)
+        	})
+        }
+
+        AnimatedVisibility(
+        	visible = panel == TopPanel.Share,
+        	enter = fadeIn() + expandVertically(),
+        	exit = fadeOut() + shrinkVertically(),
+        ) {
+        	ShareRow(busy = sharing, onPick = { format ->
+        		scope.launch {
+        			sharing = true
+        			try {
+        				// The page width in dp, so the export wraps lines where you see them wrap.
+        				val widthDp = pageWidth / density.density
+        				val file = app.container.exporter.export(viewModel.printPage(), format, widthDp, density.fontScale)
+        				panel = TopPanel.None
+        				context.startActivity(app.container.exporter.shareIntent(file, format))
+        			} finally {
+        				sharing = false
+        			}
+        		}
         	})
         }
 
@@ -292,6 +312,14 @@ private fun TopButton(label: String, onClick: () -> Unit, content: @Composable (
     ) {
         content()
     }
+}
+
+// The rows that can open under the top bar. Opening one closes the others.
+private enum class TopPanel {
+	None, Paper, Stickers, Share;
+
+	// A second tap on the same button closes its row.
+	fun toggle(other: TopPanel) = if (this == other) None else other
 }
 
 // The first tap asks, the second tap deletes. After 3 seconds it stops asking.

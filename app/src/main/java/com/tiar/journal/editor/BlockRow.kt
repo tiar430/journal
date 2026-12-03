@@ -37,6 +37,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -52,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.tiar.journal.data.repo.BlockType
 import com.tiar.journal.designsystem.BrassOrnament
 import com.tiar.journal.designsystem.IconKind
+import com.tiar.journal.designsystem.JournalColors
 import com.tiar.journal.designsystem.JournalIcon
 import com.tiar.journal.designsystem.JournalTheme
 import com.tiar.journal.designsystem.Motion
@@ -188,15 +190,20 @@ private fun CheckCircle(checked: Boolean, onToggle: () -> Unit) {
                 stateDescription = if (checked) "Checked" else "Not checked"
             },
     ) {
-        val stroke = 1.5.dp.toPx()
-        drawCircle(fill, radius = size.minDimension / 2)
-        drawCircle(if (checked) colors.sage else colors.inkSoft, radius = size.minDimension / 2 - stroke / 2, style = Stroke(stroke))
-        if (checked) {
-            val u = size.minDimension / 22f
-            drawLine(colors.paper, Offset(6.5f * u, 11.5f * u), Offset(9.5f * u, 14.5f * u), stroke, StrokeCap.Round)
-            drawLine(colors.paper, Offset(9.5f * u, 14.5f * u), Offset(15.5f * u, 8f * u), stroke, StrokeCap.Round)
-        }
+    	drawCheckCircle(checked, fill, colors)
     }
+}
+
+// The circle, its fill and the check mark. The export draws the same circle.
+fun DrawScope.drawCheckCircle(checked: Boolean, fill: Color, colors: JournalColors) {
+	val stroke = 1.5.dp.toPx()
+	drawCircle(fill, radius = size.minDimension / 2)
+	drawCircle(if (checked) colors.sage else colors.inkSoft, radius = size.minDimension / 2 - stroke / 2, style = Stroke(stroke))
+	if (checked) {
+		val u = size.minDimension / 22f
+		drawLine(colors.paper, Offset(6.5f * u, 11.5f * u), Offset(9.5f * u, 14.5f * u), stroke, StrokeCap.Round)
+		drawLine(colors.paper, Offset(9.5f * u, 14.5f * u), Offset(15.5f * u, 8f * u), stroke, StrokeCap.Round)
+	}
 }
 
 // A brass ornament. Tap it to select it, then the toolbar can delete it.

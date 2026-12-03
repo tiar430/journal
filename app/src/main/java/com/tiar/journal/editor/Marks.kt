@@ -3,6 +3,8 @@ package com.tiar.journal.editor
 import androidx.compose.foundation.text.input.ExpandPolicy
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontStyle
@@ -27,21 +29,33 @@ fun TextFieldState.marksToString(): String =
 		.sorted()
 		.joinToString(",")
 
-// Reads stored codes back into the field. Broken or unknown parts are skipped.
+// Reads stored codes into marks with their ranges. Broken, unknown or too long parts are skipped.
+fun parseMarks(codes: String, length: Int): List<Pair<Mark, TextRange>> =
+	codes.split(",").mapNotNull { part ->
+		val bits = part.split(":")
+		val mark = Mark.entries.firstOrNull { it.code == bits.getOrNull(0) } ?: return@mapNotNull null
+		val start = bits.getOrNull(1)?.toIntOrNull() ?: return@mapNotNull null
+		val end = bits.getOrNull(2)?.toIntOrNull() ?: return@mapNotNull null
+		if (start < end && end <= length) mark to TextRange(start, end) else null
+	}
+
+// Reads stored codes back into the field.
 fun TextFieldState.applyMarks(codes: String) {
 	if (codes.isBlank()) return
 	edit {
-		for (part in codes.split(",")) {
-			val bits = part.split(":")
-			val mark = Mark.entries.firstOrNull { it.code == bits.getOrNull(0) } ?: continue
-			val start = bits.getOrNull(1)?.toIntOrNull() ?: continue
-			val end = bits.getOrNull(2)?.toIntOrNull() ?: continue
-			if (start < end && end <= length) {
-				addStyle(mark.style, TextRange(start, end), ExpandPolicy.AtEnd)
-			}
+		for ((mark, range) in parseMarks(codes, length)) {
+			addStyle(mark.style, range, ExpandPolicy.AtEnd)
 		}
 	}
 	undoState.clearHistory()
+}
+
+// The same text with its marks as styled text, for drawing outside the editor.
+fun styledText(text: String, codes: String): AnnotatedString = buildAnnotatedString {
+	append(text)
+	for ((mark, range) in parseMarks(codes, text.length)) {
+		addStyle(mark.style, range.start, range.end)
+	}
 }
 
 // Is the mark on at the cursor, or over the whole selection?

@@ -31,6 +31,7 @@ enum class IconKind {
 	Photo,
 	Plus,
 	Search,
+	Share,
 	Sticker,
 	Task,
 	Templates,
@@ -200,6 +201,30 @@ fun JournalIcon(
 					lineTo(u(13.5f), u(19.5f))
 				}
 				drawPath(peel, tint, style = outline)
+			}
+
+			IconKind.Share -> {
+				// An open tray with an arrow rising out of it.
+				val tray = Path().apply {
+					moveTo(u(8f), u(10.5f))
+					lineTo(u(6.5f), u(10.5f))
+					quadraticTo(u(5f), u(10.5f), u(5f), u(12f))
+					lineTo(u(5f), u(18.5f))
+					quadraticTo(u(5f), u(20f), u(6.5f), u(20f))
+					lineTo(u(17.5f), u(20f))
+					quadraticTo(u(19f), u(20f), u(19f), u(18.5f))
+					lineTo(u(19f), u(12f))
+					quadraticTo(u(19f), u(10.5f), u(17.5f), u(10.5f))
+					lineTo(u(16f), u(10.5f))
+				}
+				drawPath(tray, tint, style = outline)
+				drawLine(tint, Offset(u(12f), u(14.5f)), Offset(u(12f), u(3.5f)), width, StrokeCap.Round)
+				val head = Path().apply {
+					moveTo(u(8.5f), u(7f))
+					lineTo(u(12f), u(3.5f))
+					lineTo(u(15.5f), u(7f))
+				}
+				drawPath(head, tint, style = outline)
 			}
 			
 			IconKind.Search -> {
