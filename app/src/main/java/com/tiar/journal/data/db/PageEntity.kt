@@ -5,8 +5,10 @@ import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 // One page inside a notebook.
+@Serializable
 @Entity(tableName = "page", indices = [Index("notebookId")])
 data class PageEntity(
     @PrimaryKey val id: String,
@@ -25,6 +27,7 @@ data class PageEntity(
 )
 
 // One block on a page: a heading, a paragraph, a checklist item, a bullet or a divider.
+@Serializable
 @Entity(tableName = "block", indices = [Index("pageId")])
 data class BlockEntity(
     @PrimaryKey val id: String,

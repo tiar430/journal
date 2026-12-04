@@ -3,8 +3,10 @@ package com.tiar.journal.data.db
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 // A task or an event on one calendar day.
+@Serializable
 @Entity(tableName = "agenda_item", indices = [Index("date")])
 data class AgendaEntity(
 	@PrimaryKey val id: String,

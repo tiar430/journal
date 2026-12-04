@@ -3,8 +3,10 @@ package com.tiar.journal.data.db
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 // One sticker on a page. x, y and size are fractions of the page width, rotation is in degrees.
+@Serializable
 @Entity(tableName = "sticker", indices = [Index("pageId")])
 data class StickerEntity(
 	@PrimaryKey val id: String,

@@ -32,6 +32,7 @@ abstract class JournalDatabase : RoomDatabase() {
     abstract fun pageDao(): PageDao
     abstract fun agendaDao(): AgendaDao
     abstract fun stickerDao(): StickerDao
+    abstract fun syncDao(): SyncDao
 
     companion object {
         fun build(context: Context): JournalDatabase =

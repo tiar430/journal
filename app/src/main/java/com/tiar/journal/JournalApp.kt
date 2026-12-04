@@ -2,6 +2,7 @@ package com.tiar.journal
 
 import android.app.Application
 import android.content.Context
+import com.google.firebase.FirebaseApp
 import com.tiar.journal.data.db.JournalDatabase
 import com.tiar.journal.data.repo.CalendarRepository
 import com.tiar.journal.data.repo.NotebookRepository
@@ -34,6 +35,9 @@ class JournalApp : Application() {
 
 	override fun onCreate() {
 		super.onCreate()
+		// Firebase normally starts itself before this line, so this returns the same app.
+		// It also starts Firebase in the screen tests on the VPS, which skip that automatic start.
+		FirebaseApp.initializeApp(this)
 		ReminderNotifications.createChannel(this)
 	}
 }

@@ -4,6 +4,7 @@ plugins {
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.ksp)
 	alias(libs.plugins.room)
+	alias(libs.plugins.google.services)
 }
 
 android {
@@ -56,6 +57,15 @@ dependencies {
 	implementation(libs.lifecycle.viewmodel.compose)
 	implementation(libs.lifecycle.runtime.compose)
 	implementation(libs.coil.compose)
+
+	implementation(platform(libs.firebase.bom))
+	implementation(libs.firebase.auth)
+	implementation(libs.firebase.firestore)
+	implementation(libs.kotlinx.coroutines.play.services)
+	implementation(libs.credentials)
+	implementation(libs.credentials.play.services)
+	implementation(libs.googleid)
+	implementation(libs.work.runtime)
 
 	testImplementation(libs.junit)
 }
