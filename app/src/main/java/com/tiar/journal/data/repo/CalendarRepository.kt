@@ -111,6 +111,13 @@ class CalendarRepository(
     // The item behind a firing alarm, or null if it was done or deleted since.
     suspend fun reminderItem(id: String): AgendaEntity? = agenda.get(id)?.takeIf { !it.done && it.deletedAt == null && it.remindAt != null }
 
+    // Sets or clears the alarm of an item that changed on your other phone.
+    suspend fun refreshReminder(id: String) {
+    	val at = reminderItem(id)?.remindAt
+    	if (at != null && at > System.currentTimeMillis())
+    	scheduler.schedule(id, at) else scheduler.cancel(id)
+    }
+
     suspend fun rescheduleAll() {
     	val now = System.currentTimeMillis()
     	val yesterday = LocalDate.now().minusDays(1).toString()

@@ -8,6 +8,8 @@ import com.tiar.journal.data.repo.CalendarRepository
 import com.tiar.journal.data.repo.NotebookRepository
 import com.tiar.journal.data.repo.PageRepository
 import com.tiar.journal.data.repo.StickerRepository
+import com.tiar.journal.data.sync.Account
+import com.tiar.journal.data.sync.SyncManager
 import com.tiar.journal.export.PageExporter
 import com.tiar.journal.lock.NotebookLock
 import com.tiar.journal.photos.PhotoStore
@@ -27,6 +29,8 @@ class AppContainer(context: Context) {
 	val lock = NotebookLock(context)
 	val reminders = ReminderScheduler(context)
 	val calendar = CalendarRepository(database.agendaDao(), database.pageDao(), reminders)
+	val account = Account(context)
+	val sync = SyncManager(context, database, account, calendar)
 }
 
 // Android creates this class before any screen. The manifest points to it.

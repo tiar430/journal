@@ -22,11 +22,17 @@ class MainActivity : ComponentActivity() {
     // The lock counts how long the app was away. elapsedRealtime keeps counting while the phone sleeps.
     override fun onStart() {
     	super.onStart()
-    	(application as JournalApp).container.lock.onReturn(SystemClock.elapsedRealtime())
+    	val container = (application as JournalApp).container
+    	container.lock.onReturn(SystemClock.elapsedRealtime())
+    	// Fetch what your other phone wrote while this one was away.
+    	container.sync.requestSync()
     }
 
     override fun onStop() {
     	super.onStop()
-    	(application as JournalApp).container.lock.onLeave(SystemClock.elapsedRealtime())
+    	val container = (application as JournalApp).container
+    	container.lock.onLeave(SystemClock.elapsedRealtime())
+    	// Send what you wrote before the app leaves the screen.
+    	container.sync.requestSync()
     }
 }

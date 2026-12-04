@@ -78,6 +78,9 @@ fun HomeScreen(
 
             Spacer(Modifier.height(Space.xxl))
             Reveal(order = 3) { TodayPageCard() }
+
+            Spacer(Modifier.height(Space.xl))
+            Reveal(order = 4) { SyncSection() }
         }
     }
 }
