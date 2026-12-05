@@ -1,0 +1,19 @@
+{
+  "id": "meeting-notes",
+  "title": "Meeting notes",
+  "description": "Who came, what was agreed, and who does what next.",
+  "tags": ["work", "notes"],
+  "background": "Dots",
+  "pageTitle": "Meeting, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Who" },
+    { "type": "text" },
+    { "type": "heading", "text": "Agenda" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Decisions" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Action items" },
+    { "type": "check" },
+    { "type": "check" }
+  ]
+}

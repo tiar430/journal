@@ -1,0 +1,18 @@
+{
+  "id": "water-intake",
+  "title": "Water intake",
+  "description": "Eight glasses, ticked as you drink them.",
+  "tags": ["water", "health", "habit"],
+  "background": "Sage",
+  "pageTitle": "Water, {{date:d MMM}}",
+  "blocks": [
+    { "type": "check", "text": "Glass 1" },
+    { "type": "check", "text": "Glass 2" },
+    { "type": "check", "text": "Glass 3" },
+    { "type": "check", "text": "Glass 4" },
+    { "type": "check", "text": "Glass 5" },
+    { "type": "check", "text": "Glass 6" },
+    { "type": "check", "text": "Glass 7" },
+    { "type": "check", "text": "Glass 8" }
+  ]
+}

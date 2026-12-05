@@ -1,0 +1,18 @@
+{
+  "id": "interview-notes",
+  "title": "Interview notes",
+  "description": "Notes on a candidate and your decision.",
+  "tags": ["work", "hiring", "interview"],
+  "background": "Ruled",
+  "pageTitle": "Interview, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Candidate and role" },
+    { "type": "text" },
+    { "type": "heading", "text": "Strengths" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Concerns" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Decision" },
+    { "type": "text" }
+  ]
+}

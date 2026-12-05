@@ -28,7 +28,7 @@ class ReminderScheduler(private val context: Context) {
 	private fun pendingFor(itemId: String): PendingIntent {
 		val intent = Intent(context, ReminderReceiver::class.java)
 			.setAction(ReminderReceiver.ACTION_FIRE)
-			.setData(Uri.parse("journal://reminde/$itemId"))
+			.setData(Uri.parse("journal://reminder/$itemId"))
 		return PendingIntent.getBroadcast(
 			context,
 			0,

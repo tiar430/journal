@@ -1,0 +1,17 @@
+{
+  "id": "semester-goals",
+  "title": "Semester goals",
+  "description": "Grades, skills and habits you aim for this term.",
+  "tags": ["study", "goals"],
+  "background": "Grid",
+  "pageTitle": "Semester from {{date:MMM yyyy}}",
+  "blocks": [
+    { "type": "heading", "text": "Grades" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Skills" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Habits" },
+    { "type": "check" },
+    { "type": "check" }
+  ]
+}

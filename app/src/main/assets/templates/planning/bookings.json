@@ -1,0 +1,18 @@
+{
+  "id": "bookings",
+  "title": "Bookings",
+  "description": "Flights, stay and rentals with confirmation codes.",
+  "tags": ["travel", "bookings"],
+  "background": "Plain",
+  "pageTitle": "Bookings",
+  "blocks": [
+    { "type": "heading", "text": "Flights" },
+    { "type": "text" },
+    { "type": "heading", "text": "Stay" },
+    { "type": "text" },
+    { "type": "heading", "text": "Car or transport" },
+    { "type": "text" },
+    { "type": "heading", "text": "Confirmation codes" },
+    { "type": "bullet" }
+  ]
+}

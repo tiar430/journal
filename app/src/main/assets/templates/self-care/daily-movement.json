@@ -1,0 +1,15 @@
+{
+  "id": "daily-movement",
+  "title": "Daily movement",
+  "description": "Small ways to move through the day.",
+  "tags": ["movement", "habit", "daily"],
+  "background": "Sage",
+  "pageTitle": "Movement, {{date:d MMM}}",
+  "blocks": [
+    { "type": "check", "text": "Walk after a meal" },
+    { "type": "check", "text": "Stairs" },
+    { "type": "check", "text": "Stretch break" },
+    { "type": "check", "text": "10 squats" },
+    { "type": "check", "text": "Stand while on a call" }
+  ]
+}

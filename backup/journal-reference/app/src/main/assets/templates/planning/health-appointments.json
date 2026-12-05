@@ -1,0 +1,15 @@
+{
+  "id": "health-appointments",
+  "title": "Health appointments",
+  "description": "Checkups and appointments for the year.",
+  "tags": ["health", "appointment", "yearly"],
+  "background": "Plain",
+  "pageTitle": "Appointments {{date:yyyy}}",
+  "blocks": [
+    { "type": "check", "text": "General checkup" },
+    { "type": "check", "text": "Dentist" },
+    { "type": "check", "text": "Eyes" },
+    { "type": "check", "text": "Blood test" },
+    { "type": "check" }
+  ]
+}

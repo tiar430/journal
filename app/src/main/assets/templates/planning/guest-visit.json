@@ -1,0 +1,17 @@
+{
+  "id": "guest-visit",
+  "title": "Guest visit prep",
+  "description": "Room, food and plans for guests staying over.",
+  "tags": ["guests", "home", "checklist"],
+  "background": "Plain",
+  "pageTitle": "Guests, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Who and when" },
+    { "type": "text" },
+    { "type": "check", "text": "Clean sheets and towels" },
+    { "type": "check", "text": "Food shopping" },
+    { "type": "check", "text": "Spare key" },
+    { "type": "heading", "text": "Plans together" },
+    { "type": "bullet" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "reading-log",
+  "title": "Reading log",
+  "description": "Pages read today and what stayed with you.",
+  "tags": ["reading", "books", "habit"],
+  "background": "Plain",
+  "pageTitle": "Reading, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Book" },
+    { "type": "text" },
+    { "type": "heading", "text": "Pages read" },
+    { "type": "text" },
+    { "type": "heading", "text": "What stayed with me" },
+    { "type": "text" }
+  ]
+}

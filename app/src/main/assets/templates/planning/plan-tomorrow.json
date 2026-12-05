@@ -1,0 +1,20 @@
+{
+  "id": "plan-tomorrow",
+  "title": "Plan tomorrow",
+  "description": "Five minutes at night to set tomorrow's first task and top three.",
+  "tags": ["evening", "daily", "plan"],
+  "background": "Rose",
+  "pageTitle": "Tomorrow, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "First task tomorrow" },
+    { "type": "check" },
+    { "type": "heading", "text": "Top three" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Appointments" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Bring with me" },
+    { "type": "bullet" }
+  ]
+}

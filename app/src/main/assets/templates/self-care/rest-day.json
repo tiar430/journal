@@ -1,0 +1,18 @@
+{
+  "id": "rest-day",
+  "title": "Rest day",
+  "description": "Plan a day with nothing to prove: what you will skip and what restores you.",
+  "tags": ["rest", "self-care"],
+  "background": "Sage",
+  "pageTitle": "Rest day, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Skipping today" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Things that restore me" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "How I feel tonight" },
+    { "type": "text" }
+  ]
+}

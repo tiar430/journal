@@ -1,0 +1,16 @@
+{
+  "id": "podcast-notes",
+  "title": "Podcast notes",
+  "description": "The episode, the ideas worth keeping and what you will try.",
+  "tags": ["podcast", "notes", "learning"],
+  "background": "Ruled",
+  "pageTitle": "Podcast, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Episode" },
+    { "type": "text" },
+    { "type": "heading", "text": "Ideas worth keeping" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "What I will try" },
+    { "type": "check" }
+  ]
+}

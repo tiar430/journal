@@ -1,0 +1,24 @@
+{
+  "id": "spending-week",
+  "title": "Spending week",
+  "description": "What you spent each day this week.",
+  "tags": ["money", "weekly", "expenses"],
+  "background": "Ruled",
+  "pageTitle": "Spending, week {{week}}",
+  "blocks": [
+    { "type": "heading", "text": "{{weekday:1}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:2}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:3}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:4}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:5}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:6}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:7}}" },
+    { "type": "bullet" }
+  ]
+}

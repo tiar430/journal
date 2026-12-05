@@ -1,0 +1,21 @@
+{
+  "id": "brainstorm",
+  "title": "Brainstorm",
+  "description": "Every idea first, then the three worth testing.",
+  "tags": ["ideas", "work", "team"],
+  "background": "Dots",
+  "pageTitle": "Brainstorm, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Question" },
+    { "type": "text" },
+    { "type": "heading", "text": "Ideas" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Worth testing" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" }
+  ]
+}

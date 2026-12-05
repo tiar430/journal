@@ -1,0 +1,19 @@
+{
+  "id": "big-purchase",
+  "title": "Big purchase plan",
+  "description": "Compare options, set a budget and a date to buy.",
+  "tags": ["money", "shopping", "plan"],
+  "background": "Grid",
+  "pageTitle": "Purchase plan, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "What" },
+    { "type": "text" },
+    { "type": "heading", "text": "Budget" },
+    { "type": "text" },
+    { "type": "heading", "text": "Options" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Buy by" },
+    { "type": "text" }
+  ]
+}

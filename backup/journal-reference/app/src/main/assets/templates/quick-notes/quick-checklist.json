@@ -1,0 +1,15 @@
+{
+  "id": "quick-checklist",
+  "title": "Quick checklist",
+  "description": "Five empty checkboxes for any short list.",
+  "tags": ["list", "checklist"],
+  "background": "Ruled",
+  "pageTitle": "Checklist, {{date:d MMM}}",
+  "blocks": [
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" }
+  ]
+}

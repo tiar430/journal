@@ -47,16 +47,21 @@ import com.tiar.journal.designsystem.RuledCard
 import com.tiar.journal.designsystem.Space
 
 // An inline card where you name a notebook and pick its cover.
+// The same card edits a notebook you already have, filled with its name and cover.
 @Composable
 fun NewNotebookCard(
     onCreate: (String, CoverStyle) -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
+    heading: String = "NEW NOTEBOOK",
+    action: String = "Create Notebook",
+    initialTitle: String = "",
+    initialCover: CoverStyle = CoverStyle.Ink,
 ) {
     val colors = JournalTheme.colors
     val type = JournalTheme.type
-    val title = rememberTextFieldState()
-    var cover by rememberSaveable { mutableStateOf(CoverStyle.Ink) }
+    val title = rememberTextFieldState(initialTitle)
+    var cover by rememberSaveable { mutableStateOf(initialCover) }
     val focus = remember { FocusRequester() }
     val submit = {
         val name = title.text.toString()
@@ -69,7 +74,7 @@ fun NewNotebookCard(
     }
 
     RuledCard(modifier.fillMaxWidth()) {
-        BasicText("NEW NOTEBOOK", style = type.label.copy(color = colors.inkSoft))
+        BasicText(heading, style = type.label.copy(color = colors.inkSoft))
         Spacer(Modifier.height(Space.md))
         BasicTextField(
             state = title,
@@ -104,7 +109,7 @@ fun NewNotebookCard(
         }
         Spacer(Modifier.height(Space.xl))
         PillButton(
-            text = "Create notebook",
+            text = action,
             onClick = submit,
             enabled = title.text.isNotBlank(),
             modifier = Modifier.fillMaxWidth(),

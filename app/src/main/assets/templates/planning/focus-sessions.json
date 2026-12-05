@@ -1,0 +1,24 @@
+{
+  "id": "focus-sessions",
+  "title": "Focus sessions",
+  "description": "Four 25 minute sessions with the task for each and a note after.",
+  "tags": ["focus", "pomodoro", "daily"],
+  "background": "Plain",
+  "pageTitle": "Focus, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Session 1" },
+    { "type": "check", "text": "Task" },
+    { "type": "text" },
+    { "type": "heading", "text": "Session 2" },
+    { "type": "check", "text": "Task" },
+    { "type": "text" },
+    { "type": "heading", "text": "Session 3" },
+    { "type": "check", "text": "Task" },
+    { "type": "text" },
+    { "type": "heading", "text": "Session 4" },
+    { "type": "check", "text": "Task" },
+    { "type": "text" },
+    { "type": "heading", "text": "What got done" },
+    { "type": "text" }
+  ]
+}

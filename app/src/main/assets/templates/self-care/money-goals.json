@@ -1,0 +1,18 @@
+{
+  "id": "money-goals",
+  "title": "Money goals",
+  "description": "What you want your money to do this year.",
+  "tags": ["money", "goals", "yearly"],
+  "background": "Plain",
+  "pageTitle": "Money goals {{date:yyyy}}",
+  "blocks": [
+    { "type": "heading", "text": "Save" },
+    { "type": "text" },
+    { "type": "heading", "text": "Pay off" },
+    { "type": "text" },
+    { "type": "heading", "text": "Invest" },
+    { "type": "text" },
+    { "type": "heading", "text": "Spend on purpose" },
+    { "type": "text" }
+  ]
+}

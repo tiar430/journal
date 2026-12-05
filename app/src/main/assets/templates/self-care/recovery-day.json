@@ -1,0 +1,16 @@
+{
+  "id": "recovery-day",
+  "title": "Recovery day",
+  "description": "Rest, mobility and sleep after hard training.",
+  "tags": ["fitness", "rest", "recovery"],
+  "background": "Rose",
+  "pageTitle": "Recovery, {{date:d MMM}}",
+  "blocks": [
+    { "type": "check", "text": "Easy walk" },
+    { "type": "check", "text": "Mobility 15 minutes" },
+    { "type": "check", "text": "Extra water" },
+    { "type": "check", "text": "Sleep 8 hours" },
+    { "type": "heading", "text": "How I feel" },
+    { "type": "text" }
+  ]
+}

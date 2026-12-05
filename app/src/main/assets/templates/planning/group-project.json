@@ -1,0 +1,20 @@
+{
+  "id": "group-project",
+  "title": "Group project",
+  "description": "Members, who does what and when you meet.",
+  "tags": ["study", "team", "project"],
+  "background": "Grid",
+  "pageTitle": "Group project, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Members" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Tasks" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Meetings" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Due" },
+    { "type": "text" }
+  ]
+}

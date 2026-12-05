@@ -1,0 +1,14 @@
+{
+  "id": "evening-reflection",
+  "extends": "guided-base",
+  "title": "Evening reflection",
+  "description": "Close the day: what worked, what drained you, what changes tomorrow.",
+  "tags": ["evening", "reflection"],
+  "background": "Plain",
+  "pageTitle": "Evening, {{date:d MMM}}",
+  "prompts": [
+    "What went well today?",
+    "What drained my energy?",
+    "What will I do differently tomorrow?"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "money-snapshot",
+  "title": "Money snapshot",
+  "description": "Savings, debts and the difference, once a month.",
+  "tags": ["money", "monthly", "tracker"],
+  "background": "Grid",
+  "pageTitle": "Snapshot, {{date:MMM yyyy}}",
+  "blocks": [
+    { "type": "heading", "text": "Accounts and savings" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Debts" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Difference" },
+    { "type": "text" },
+    { "type": "heading", "text": "Change since last month" },
+    { "type": "text" }
+  ]
+}

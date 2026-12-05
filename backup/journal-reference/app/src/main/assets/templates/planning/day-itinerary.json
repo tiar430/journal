@@ -1,0 +1,18 @@
+{
+  "id": "day-itinerary",
+  "title": "Day itinerary",
+  "description": "Morning, afternoon and evening plans for one day away.",
+  "tags": ["travel", "itinerary", "daily"],
+  "background": "Dots",
+  "pageTitle": "{{date:EEEE d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Morning" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Afternoon" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Evening" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Bookings" },
+    { "type": "text" }
+  ]
+}

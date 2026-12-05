@@ -1,0 +1,17 @@
+{
+  "id": "errands",
+  "title": "Errands",
+  "description": "Things to buy, calls to make and places to go, grouped so one trip covers them.",
+  "tags": ["errands", "to-do", "list"],
+  "background": "Plain",
+  "pageTitle": "Errands, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Buy" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Call or message" },
+    { "type": "check" },
+    { "type": "heading", "text": "Drop off or pick up" },
+    { "type": "check" }
+  ]
+}

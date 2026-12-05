@@ -1,0 +1,16 @@
+{
+  "id": "expense-log",
+  "title": "Expense log",
+  "description": "Each purchase as one line: what, how much, which category.",
+  "tags": ["expenses", "money", "tracker"],
+  "background": "Ruled",
+  "pageTitle": "Expenses, {{date:d MMM}}",
+  "blocks": [
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Total" },
+    { "type": "text" }
+  ]
+}

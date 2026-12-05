@@ -1,0 +1,9 @@
+{
+  "id": "call-notes",
+  "extends": "meeting-notes",
+  "title": "Call notes",
+  "description": "The meeting layout for a phone or video call.",
+  "tags": ["work", "call", "notes"],
+  "background": "Plain",
+  "pageTitle": "Call, {{date:d MMM}}"
+}

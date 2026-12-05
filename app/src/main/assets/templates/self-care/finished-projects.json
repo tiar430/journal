@@ -1,0 +1,14 @@
+{
+  "id": "finished-projects",
+  "title": "Finished projects",
+  "description": "A list of things you made, to see how far you came.",
+  "tags": ["creative", "list", "portfolio"],
+  "background": "Rose",
+  "pageTitle": "Finished",
+  "blocks": [
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" }
+  ]
+}

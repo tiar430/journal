@@ -1,0 +1,8 @@
+{
+  "id": "daily-focus",
+  "extends": "daily-base",
+  "title": "Daily focus",
+  "description": "The daily page on dotted paper, for days you sketch more than you write.",
+  "tags": ["daily", "focus"],
+  "background": "Dots"
+}

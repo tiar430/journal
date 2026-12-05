@@ -1,0 +1,14 @@
+{
+  "id": "name-the-feeling",
+  "extends": "guided-base",
+  "title": "Name the feeling",
+  "description": "Put one word on what you feel, then ask what it needs.",
+  "tags": ["emotions", "mood", "reflection"],
+  "background": "Rose",
+  "pageTitle": "Feeling, {{date:d MMM}}",
+  "prompts": [
+    "What I feel, in one word",
+    "Where I feel it in my body",
+    "What this feeling needs from me"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "income-log",
+  "title": "Income log",
+  "description": "Every payment you receive, with source and date.",
+  "tags": ["income", "money", "tracker"],
+  "background": "Grid",
+  "pageTitle": "Income, {{date:MMMM yyyy}}",
+  "blocks": [
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Total" },
+    { "type": "text" }
+  ]
+}

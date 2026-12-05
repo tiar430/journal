@@ -1,0 +1,16 @@
+{
+  "id": "inspiration-notes",
+  "title": "Inspiration notes",
+  "description": "Things you saw that you want to borrow from.",
+  "tags": ["inspiration", "ideas", "creative"],
+  "background": "Rose",
+  "pageTitle": "Inspiration, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Seen" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Why I like it" },
+    { "type": "text" },
+    { "type": "heading", "text": "How I could use it" },
+    { "type": "text" }
+  ]
+}

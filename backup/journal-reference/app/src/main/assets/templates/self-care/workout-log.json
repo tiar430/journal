@@ -1,0 +1,19 @@
+{
+  "id": "workout-log",
+  "title": "Workout log",
+  "description": "Exercises with sets, reps and weight.",
+  "tags": ["workout", "fitness", "tracker"],
+  "background": "Grid",
+  "pageTitle": "Workout, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Warm up" },
+    { "type": "check" },
+    { "type": "heading", "text": "Exercises" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "How it felt" },
+    { "type": "text" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "yearly-costs",
+  "title": "Yearly costs",
+  "description": "Costs that come once a year, so they do not surprise you.",
+  "tags": ["money", "yearly", "planning"],
+  "background": "Plain",
+  "pageTitle": "Yearly costs {{date:yyyy}}",
+  "blocks": [
+    { "type": "bullet", "text": "Insurance" },
+    { "type": "bullet", "text": "Taxes" },
+    { "type": "bullet", "text": "Vehicle" },
+    { "type": "bullet", "text": "Memberships" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Save each month" },
+    { "type": "text" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "training-week",
+  "title": "Training week",
+  "description": "A workout or rest day for each day of the week.",
+  "tags": ["fitness", "weekly", "plan"],
+  "background": "Grid",
+  "pageTitle": "Training, week {{week}}",
+  "blocks": [
+    { "type": "heading", "text": "{{weekday:1}}" },
+    { "type": "check" },
+    { "type": "heading", "text": "{{weekday:2}}" },
+    { "type": "check" },
+    { "type": "heading", "text": "{{weekday:3}}" },
+    { "type": "check" },
+    { "type": "heading", "text": "{{weekday:4}}" },
+    { "type": "check" },
+    { "type": "heading", "text": "{{weekday:5}}" },
+    { "type": "check" },
+    { "type": "heading", "text": "{{weekday:6}}" },
+    { "type": "check" },
+    { "type": "heading", "text": "{{weekday:7}}" },
+    { "type": "check" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "sleep-log",
+  "title": "Sleep log",
+  "description": "Bedtime, wake time and how rested you feel.",
+  "tags": ["sleep", "health", "tracker"],
+  "background": "Rose",
+  "pageTitle": "Sleep, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Bedtime" },
+    { "type": "text" },
+    { "type": "heading", "text": "Wake time" },
+    { "type": "text" },
+    { "type": "heading", "text": "How rested, 1 to 5" },
+    { "type": "text" },
+    { "type": "heading", "text": "Notes" },
+    { "type": "text" }
+  ]
+}

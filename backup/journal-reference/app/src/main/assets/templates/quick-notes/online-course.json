@@ -1,0 +1,19 @@
+{
+  "id": "online-course",
+  "title": "Online course",
+  "description": "Lessons done and notes for a course you follow.",
+  "tags": ["study", "course", "learning"],
+  "background": "Dots",
+  "pageTitle": "Course, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Course" },
+    { "type": "text" },
+    { "type": "heading", "text": "Lessons" },
+    { "type": "check", "text": "Lesson 1" },
+    { "type": "check", "text": "Lesson 2" },
+    { "type": "check", "text": "Lesson 3" },
+    { "type": "check", "text": "Lesson 4" },
+    { "type": "heading", "text": "Notes" },
+    { "type": "text" }
+  ]
+}

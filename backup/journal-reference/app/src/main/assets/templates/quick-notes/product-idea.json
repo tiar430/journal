@@ -1,0 +1,20 @@
+{
+  "id": "product-idea",
+  "title": "Product idea",
+  "description": "Name, materials, price and who buys it.",
+  "tags": ["business", "product", "ideas"],
+  "background": "Grid",
+  "pageTitle": "Product, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Name" },
+    { "type": "text" },
+    { "type": "heading", "text": "Materials" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Cost to make" },
+    { "type": "text" },
+    { "type": "heading", "text": "Price" },
+    { "type": "text" },
+    { "type": "heading", "text": "Who buys it" },
+    { "type": "text" }
+  ]
+}

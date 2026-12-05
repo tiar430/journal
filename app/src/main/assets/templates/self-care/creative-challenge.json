@@ -1,0 +1,19 @@
+{
+  "id": "creative-challenge",
+  "title": "Creative challenge",
+  "description": "Make something small every day for a week.",
+  "tags": ["challenge", "creative", "weekly"],
+  "background": "Grid",
+  "pageTitle": "Challenge, week {{week}}",
+  "blocks": [
+    { "type": "heading", "text": "Theme" },
+    { "type": "text" },
+    { "type": "check", "text": "{{weekday:1:EEEE}}" },
+    { "type": "check", "text": "{{weekday:2:EEEE}}" },
+    { "type": "check", "text": "{{weekday:3:EEEE}}" },
+    { "type": "check", "text": "{{weekday:4:EEEE}}" },
+    { "type": "check", "text": "{{weekday:5:EEEE}}" },
+    { "type": "check", "text": "{{weekday:6:EEEE}}" },
+    { "type": "check", "text": "{{weekday:7:EEEE}}" }
+  ]
+}

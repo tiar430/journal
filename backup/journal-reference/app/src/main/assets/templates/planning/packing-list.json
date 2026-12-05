@@ -1,0 +1,22 @@
+{
+  "id": "packing-list",
+  "title": "Packing list",
+  "description": "Clothes, toiletries, documents and tech.",
+  "tags": ["travel", "packing", "checklist"],
+  "background": "Grid",
+  "pageTitle": "Packing, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Clothes" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Toiletries" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Documents" },
+    { "type": "check", "text": "ID or passport" },
+    { "type": "check", "text": "Tickets" },
+    { "type": "heading", "text": "Tech" },
+    { "type": "check", "text": "Phone charger" },
+    { "type": "check", "text": "Power bank" }
+  ]
+}

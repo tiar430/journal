@@ -1,0 +1,18 @@
+{
+  "id": "home-inventory",
+  "title": "Home inventory",
+  "description": "Valuable things by room, for insurance or moving.",
+  "tags": ["home", "inventory", "list"],
+  "background": "Grid",
+  "pageTitle": "Inventory",
+  "blocks": [
+    { "type": "heading", "text": "Living room" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Bedroom" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Kitchen" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Other" },
+    { "type": "bullet" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "medicine-schedule",
+  "title": "Medicine schedule",
+  "description": "Morning, noon and evening doses ticked each day.",
+  "tags": ["health", "medicine", "daily"],
+  "background": "Plain",
+  "pageTitle": "Medicine, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Morning" },
+    { "type": "check" },
+    { "type": "heading", "text": "Noon" },
+    { "type": "check" },
+    { "type": "heading", "text": "Evening" },
+    { "type": "check" },
+    { "type": "heading", "text": "Notes" },
+    { "type": "text" }
+  ]
+}

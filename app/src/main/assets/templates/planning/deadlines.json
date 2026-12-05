@@ -1,0 +1,18 @@
+{
+  "id": "deadlines",
+  "title": "Deadline tracker",
+  "description": "Every due date in one place, crossed off when done.",
+  "tags": ["work", "deadlines", "to-do"],
+  "background": "Grid",
+  "pageTitle": "Deadlines",
+  "blocks": [
+    { "type": "heading", "text": "This week" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "This month" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Later" },
+    { "type": "check" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "monthly-budget",
+  "title": "Monthly budget",
+  "description": "Income, fixed costs, spending and savings for one month.",
+  "tags": ["budget", "monthly", "money"],
+  "background": "Grid",
+  "pageTitle": "Budget, {{date:MMMM yyyy}}",
+  "blocks": [
+    { "type": "heading", "text": "Income" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Fixed costs" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Spending" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Savings" },
+    { "type": "text" },
+    { "type": "heading", "text": "Left over" },
+    { "type": "text" }
+  ]
+}

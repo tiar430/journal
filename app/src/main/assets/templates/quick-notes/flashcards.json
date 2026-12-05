@@ -1,0 +1,18 @@
+{
+  "id": "flashcards",
+  "title": "Flashcard set",
+  "description": "Terms as headings, meanings underneath. Cover and test yourself.",
+  "tags": ["study", "memory", "flashcards"],
+  "background": "Dots",
+  "pageTitle": "Flashcards, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Term" },
+    { "type": "text" },
+    { "type": "heading", "text": "Term" },
+    { "type": "text" },
+    { "type": "heading", "text": "Term" },
+    { "type": "text" },
+    { "type": "heading", "text": "Term" },
+    { "type": "text" }
+  ]
+}

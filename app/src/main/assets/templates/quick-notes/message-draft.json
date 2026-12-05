@@ -1,0 +1,18 @@
+{
+  "id": "message-draft",
+  "title": "Message draft",
+  "description": "Plan an email or chat before you send it.",
+  "tags": ["work", "email", "writing"],
+  "background": "Plain",
+  "pageTitle": "Draft, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "To" },
+    { "type": "text" },
+    { "type": "heading", "text": "Subject" },
+    { "type": "text" },
+    { "type": "heading", "text": "Points to make" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Draft" },
+    { "type": "text" }
+  ]
+}

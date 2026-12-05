@@ -1,0 +1,14 @@
+{
+  "id": "month-reflection",
+  "extends": "guided-base",
+  "title": "Month in review",
+  "description": "Look back at the month before you plan the next one.",
+  "tags": ["monthly", "reflection"],
+  "background": "Plain",
+  "pageTitle": "{{date:MMMM}} looking back",
+  "prompts": [
+    "What went well this month",
+    "What drained me",
+    "What I want more of next month"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "party-checklist",
+  "title": "Party checklist",
+  "description": "Invites, food, drinks and decorations.",
+  "tags": ["party", "event", "checklist"],
+  "background": "Rose",
+  "pageTitle": "Party, {{date:d MMM}}",
+  "blocks": [
+    { "type": "check", "text": "Invitations sent" },
+    { "type": "check", "text": "Food ordered" },
+    { "type": "check", "text": "Drinks" },
+    { "type": "check", "text": "Decorations" },
+    { "type": "check", "text": "Music" },
+    { "type": "check", "text": "Cleanup plan" }
+  ]
+}

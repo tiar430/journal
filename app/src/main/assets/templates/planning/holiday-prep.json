@@ -1,0 +1,18 @@
+{
+  "id": "holiday-prep",
+  "title": "Holiday prep",
+  "description": "Gifts, food, decorations and visits for a holiday season.",
+  "tags": ["holiday", "family", "plan"],
+  "background": "Rose",
+  "pageTitle": "Holiday, {{date:MMM yyyy}}",
+  "blocks": [
+    { "type": "heading", "text": "Gifts" },
+    { "type": "check" },
+    { "type": "heading", "text": "Food" },
+    { "type": "check" },
+    { "type": "heading", "text": "Decorations" },
+    { "type": "check" },
+    { "type": "heading", "text": "Visits" },
+    { "type": "bullet" }
+  ]
+}

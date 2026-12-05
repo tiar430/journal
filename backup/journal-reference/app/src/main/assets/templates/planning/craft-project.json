@@ -1,0 +1,20 @@
+{
+  "id": "craft-project",
+  "title": "Craft project",
+  "description": "Materials, steps and cost for something you make.",
+  "tags": ["craft", "diy", "project"],
+  "background": "Grid",
+  "pageTitle": "Craft, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Project" },
+    { "type": "text" },
+    { "type": "heading", "text": "Materials" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Steps" },
+    { "type": "text" },
+    { "type": "heading", "text": "Cost" },
+    { "type": "text" }
+  ]
+}

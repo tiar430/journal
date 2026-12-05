@@ -1,0 +1,16 @@
+{
+  "id": "meter-readings",
+  "title": "Meter readings",
+  "description": "Electricity, water and gas readings each month.",
+  "tags": ["home", "bills", "monthly"],
+  "background": "Grid",
+  "pageTitle": "Meters, {{date:MMMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Electricity" },
+    { "type": "text" },
+    { "type": "heading", "text": "Water" },
+    { "type": "text" },
+    { "type": "heading", "text": "Gas" },
+    { "type": "text" }
+  ]
+}

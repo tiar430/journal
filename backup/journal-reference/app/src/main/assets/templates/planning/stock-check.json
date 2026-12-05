@@ -1,0 +1,20 @@
+{
+  "id": "stock-check",
+  "title": "Stock check",
+  "description": "Count stock at one location and note every difference.",
+  "tags": ["work", "stock", "retail"],
+  "background": "Grid",
+  "pageTitle": "Stock check, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Location" },
+    { "type": "text" },
+    { "type": "heading", "text": "Counted" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Differences" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Follow up" },
+    { "type": "check" }
+  ]
+}

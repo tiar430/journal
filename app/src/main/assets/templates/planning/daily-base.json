@@ -1,21 +1,21 @@
 {
-	"id": "daily-base",
-	"title": "Daily page",
-	"description": "Top 3, the shape of your day and room for notes.",
-	"tags": ["daily", "planner"],
-	"background": "Ruled",
-	"pageTitle": "{{date}}",
-	"blocks": [
-		{ "type": "heading", "text": "Top 3" },
-		{ "type": "check" },
-		{ "type": "check" },
-		{ "type": "check" },
-		{ "type": "heading", "text": "Schedule" },
-		{ "type": "bullet", "text": "Morning" },
-		{ "type": "bullet", "text": "Afternoon" },
-		{ "type": "bullet", "text": "Evening" },
-		{ "type": "divider" },
-		{ "type": "heading", "text": "Notes" },
-		{ "type": "text" }
-	]
+  "id": "daily-base",
+  "title": "Daily page",
+  "description": "Top 3, the shape of your day, and room for notes.",
+  "tags": ["daily", "planner"],
+  "background": "Ruled",
+  "pageTitle": "{{date}}",
+  "blocks": [
+    { "type": "heading", "text": "Top 3" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Schedule" },
+    { "type": "bullet", "text": "Morning" },
+    { "type": "bullet", "text": "Afternoon" },
+    { "type": "bullet", "text": "Evening" },
+    { "type": "divider" },
+    { "type": "heading", "text": "Notes" },
+    { "type": "text" }
+  ]
 }

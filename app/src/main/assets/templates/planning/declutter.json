@@ -1,0 +1,18 @@
+{
+  "id": "declutter",
+  "title": "Declutter list",
+  "description": "Sort things into keep, donate, sell and throw away.",
+  "tags": ["declutter", "home", "list"],
+  "background": "Plain",
+  "pageTitle": "Declutter, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Keep" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Donate" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Sell" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Throw away" },
+    { "type": "bullet" }
+  ]
+}

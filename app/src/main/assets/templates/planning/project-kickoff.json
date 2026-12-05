@@ -1,0 +1,22 @@
+{
+  "id": "project-kickoff",
+  "title": "Project kickoff",
+  "description": "Goal, scope, people and risks before the work starts.",
+  "tags": ["project", "work", "plan"],
+  "background": "Grid",
+  "pageTitle": "Kickoff, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Goal" },
+    { "type": "text" },
+    { "type": "heading", "text": "In scope" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Out of scope" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "People" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Risks" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "First steps" },
+    { "type": "check" }
+  ]
+}

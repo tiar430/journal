@@ -1,0 +1,18 @@
+{
+  "id": "repair-log",
+  "title": "Repair log",
+  "description": "What broke, who fixed it, what it cost.",
+  "tags": ["home", "repair", "log"],
+  "background": "Ruled",
+  "pageTitle": "Repair, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "What broke" },
+    { "type": "text" },
+    { "type": "heading", "text": "Fixed by" },
+    { "type": "text" },
+    { "type": "heading", "text": "Cost" },
+    { "type": "text" },
+    { "type": "heading", "text": "Warranty" },
+    { "type": "text" }
+  ]
+}

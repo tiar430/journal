@@ -19,8 +19,34 @@ android {
 		applicationId = "com.tiar.journal"
 		minSdk = 33
 		targetSdk = 37
-		versionCode = 14
-		versionName = "0.9.0"
+		versionCode = 15
+		versionName = "1.0.0"
+	}
+
+	signingConfigs {
+		create("release") {
+			// The four values live in ~/.gradle/gradle.properties, outside the repo.
+			storeFile = providers.gradleProperty("JOURNAL_STORE_FILE").map {
+				file(it)
+			}.orNull
+			storePassword = providers.gradleProperty("JOURNAL_STORE_PASSWORD").orNull
+			keyAlias = providers.gradleProperty("JOURNAL_KEY_ALIAS").orNull
+			keyPassword = providers.gradleProperty("JOURNAL_KEY_PASSWORD").orNull
+		}
+	}
+
+	buildTypes {
+		release {
+			// R8 remove unused code and resname the rest. Then unused resources go.
+			isMinifyEnabled = true
+			isShrinkResources = true
+			proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+			signingConfig = signingConfigs.getByName("release")
+		}
+		debug {
+			// The same key, so a debug build install over the release app and keeps your pages.
+			signingConfig = signingConfigs.getByName("release")
+		}
 	}
 
 	compileOptions {

@@ -1,0 +1,20 @@
+{
+  "id": "design-brief",
+  "title": "Design brief",
+  "description": "Who it is for, what it must say and the look you want.",
+  "tags": ["design", "brief", "creative"],
+  "background": "Plain",
+  "pageTitle": "Design brief, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "For" },
+    { "type": "text" },
+    { "type": "heading", "text": "Message" },
+    { "type": "text" },
+    { "type": "heading", "text": "Must include" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Colors and fonts" },
+    { "type": "text" },
+    { "type": "heading", "text": "Due" },
+    { "type": "text" }
+  ]
+}

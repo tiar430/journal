@@ -1,0 +1,16 @@
+{
+  "id": "wish-list",
+  "title": "Wish list",
+  "description": "Things you want, with a price and where to buy.",
+  "tags": ["wish", "shopping", "list"],
+  "background": "Dots",
+  "pageTitle": "Wish list",
+  "blocks": [
+    { "type": "heading", "text": "Want" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Price and shop" },
+    { "type": "text" },
+    { "type": "heading", "text": "Bought" },
+    { "type": "check" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "time-blocks",
+  "title": "Time blocks",
+  "description": "Your day in two-hour blocks, so each block has one job.",
+  "tags": ["daily", "schedule", "focus"],
+  "background": "Grid",
+  "pageTitle": "{{date}}",
+  "blocks": [
+    { "type": "heading", "text": "Blocks" },
+    { "type": "bullet", "text": "08:00" },
+    { "type": "bullet", "text": "10:00" },
+    { "type": "bullet", "text": "13:00" },
+    { "type": "bullet", "text": "15:00" },
+    { "type": "bullet", "text": "17:00" },
+    { "type": "divider" },
+    { "type": "heading", "text": "If a block runs over" },
+    { "type": "text" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "invoice-tracker",
+  "title": "Invoice tracker",
+  "description": "Invoices sent and paid, by client.",
+  "tags": ["freelance", "money", "invoices"],
+  "background": "Grid",
+  "pageTitle": "Invoices, {{date:MMMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Sent" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Paid" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Overdue" },
+    { "type": "check" }
+  ]
+}

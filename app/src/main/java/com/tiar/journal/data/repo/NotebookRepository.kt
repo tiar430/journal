@@ -46,6 +46,14 @@ class NotebookRepository(private val dao: NotebookDao) {
 		)
 		return id
 	}
+
+	suspend fun update(id: String, title: String, cover: CoverStyle) {
+		dao.update(id, title.trim(), cover.name, System.currentTimeMillis())
+	}
+	// Marks the notebook and its pages as deleted. Sync caries that to your other phone.
+	suspend fun delete(id: String) {
+		dao.deleteWithPages(id, System.currentTimeMillis())
+	}
 }
 
 private fun NotebookEntity.toNotebook() = Notebook(

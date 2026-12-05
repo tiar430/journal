@@ -1,0 +1,18 @@
+{
+  "id": "symptom-notes",
+  "title": "Symptom notes",
+  "description": "When it started, how strong, and what might cause it. Useful for your doctor.",
+  "tags": ["health", "tracker"],
+  "background": "Ruled",
+  "pageTitle": "Symptoms, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "What" },
+    { "type": "text" },
+    { "type": "heading", "text": "When" },
+    { "type": "text" },
+    { "type": "heading", "text": "How strong, 1 to 10" },
+    { "type": "text" },
+    { "type": "heading", "text": "Possible trigger" },
+    { "type": "text" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "article-notes",
+  "title": "Article notes",
+  "description": "The source, the main points and your own view.",
+  "tags": ["reading", "notes", "article"],
+  "background": "Ruled",
+  "pageTitle": "Article, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Source" },
+    { "type": "text" },
+    { "type": "heading", "text": "Main points" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "My view" },
+    { "type": "text" }
+  ]
+}

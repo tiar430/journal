@@ -1,0 +1,16 @@
+{
+  "id": "poem-draft",
+  "title": "Poem draft",
+  "description": "Words, images and lines for a poem of your own.",
+  "tags": ["poetry", "writing"],
+  "background": "Ruled",
+  "pageTitle": "Poem, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Words and images" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Draft" },
+    { "type": "text" },
+    { "type": "heading", "text": "Second draft" },
+    { "type": "text" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "envelope-budget",
+  "title": "Envelope budget",
+  "description": "Split money into envelopes and track what is left in each.",
+  "tags": ["budget", "money", "cash"],
+  "background": "Sage",
+  "pageTitle": "Envelopes, {{date:MMMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Food" },
+    { "type": "text" },
+    { "type": "heading", "text": "Transport" },
+    { "type": "text" },
+    { "type": "heading", "text": "Fun" },
+    { "type": "text" },
+    { "type": "heading", "text": "Household" },
+    { "type": "text" },
+    { "type": "heading", "text": "Other" },
+    { "type": "text" }
+  ]
+}

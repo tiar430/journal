@@ -1,0 +1,18 @@
+{
+  "id": "debt-payoff",
+  "title": "Debt payoff plan",
+  "description": "Every debt, the order you pay them, and this month's payments.",
+  "tags": ["debt", "money", "plan"],
+  "background": "Plain",
+  "pageTitle": "Debt plan, {{date:MMM yyyy}}",
+  "blocks": [
+    { "type": "heading", "text": "Debts and balances" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Order to pay" },
+    { "type": "text" },
+    { "type": "heading", "text": "This month" },
+    { "type": "check" },
+    { "type": "check" }
+  ]
+}

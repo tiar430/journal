@@ -1,0 +1,18 @@
+{
+  "id": "questions-to-ask",
+  "title": "Questions to ask",
+  "description": "Questions to bring to a person or meeting, with the answers.",
+  "tags": ["questions", "notes"],
+  "background": "Dots",
+  "pageTitle": "Questions, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "For" },
+    { "type": "text" },
+    { "type": "heading", "text": "Questions" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Answers" },
+    { "type": "text" }
+  ]
+}

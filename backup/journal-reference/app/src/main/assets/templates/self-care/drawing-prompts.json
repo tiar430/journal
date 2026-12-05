@@ -1,0 +1,16 @@
+{
+  "id": "drawing-prompts",
+  "title": "Drawing prompts",
+  "description": "A list of ideas to draw when you do not know where to start.",
+  "tags": ["drawing", "art", "ideas"],
+  "background": "Plain",
+  "pageTitle": "Drawing prompts",
+  "blocks": [
+    { "type": "check", "text": "Something on your desk" },
+    { "type": "check", "text": "Your hand" },
+    { "type": "check", "text": "The view from a window" },
+    { "type": "check", "text": "A shoe" },
+    { "type": "check", "text": "A plant" },
+    { "type": "check", "text": "A face from memory" }
+  ]
+}

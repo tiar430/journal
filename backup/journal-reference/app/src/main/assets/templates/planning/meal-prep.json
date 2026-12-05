@@ -1,0 +1,18 @@
+{
+  "id": "meal-prep",
+  "title": "Meal prep",
+  "description": "What to cook ahead, what to buy, and when.",
+  "tags": ["meals", "food", "plan"],
+  "background": "Grid",
+  "pageTitle": "Meal prep, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Cook" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Buy" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Prep day" },
+    { "type": "text" }
+  ]
+}

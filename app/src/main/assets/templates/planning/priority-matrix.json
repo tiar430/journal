@@ -1,0 +1,18 @@
+{
+  "id": "priority-matrix",
+  "title": "Priority matrix",
+  "description": "Sort tasks by urgent and important so you know what to do, plan, pass on or drop.",
+  "tags": ["priorities", "focus", "to-do"],
+  "background": "Grid",
+  "pageTitle": "Priorities, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Urgent and important: do now" },
+    { "type": "check" },
+    { "type": "heading", "text": "Important, not urgent: plan" },
+    { "type": "check" },
+    { "type": "heading", "text": "Urgent, not important: pass on" },
+    { "type": "check" },
+    { "type": "heading", "text": "Neither: drop" },
+    { "type": "bullet" }
+  ]
+}

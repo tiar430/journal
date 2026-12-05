@@ -1,0 +1,20 @@
+{
+  "id": "essay-outline",
+  "title": "Essay outline",
+  "description": "Thesis, three points with evidence and a conclusion.",
+  "tags": ["study", "writing", "essay"],
+  "background": "Plain",
+  "pageTitle": "Essay, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Thesis" },
+    { "type": "text" },
+    { "type": "heading", "text": "Point 1" },
+    { "type": "text" },
+    { "type": "heading", "text": "Point 2" },
+    { "type": "text" },
+    { "type": "heading", "text": "Point 3" },
+    { "type": "text" },
+    { "type": "heading", "text": "Conclusion" },
+    { "type": "text" }
+  ]
+}

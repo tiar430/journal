@@ -1,0 +1,16 @@
+{
+  "id": "standup",
+  "title": "Stand-up notes",
+  "description": "Yesterday, today and what blocks you, for a short team meeting.",
+  "tags": ["work", "team", "daily"],
+  "background": "Dots",
+  "pageTitle": "Stand-up, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Yesterday" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Today" },
+    { "type": "check" },
+    { "type": "heading", "text": "Blockers" },
+    { "type": "bullet" }
+  ]
+}

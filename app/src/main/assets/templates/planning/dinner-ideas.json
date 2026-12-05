@@ -1,0 +1,16 @@
+{
+  "id": "dinner-ideas",
+  "title": "Dinner ideas",
+  "description": "A list to choose from when nobody knows what to cook.",
+  "tags": ["meals", "cooking", "list"],
+  "background": "Ruled",
+  "pageTitle": "Dinner ideas",
+  "blocks": [
+    { "type": "heading", "text": "Quick" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Weekend" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Everyone likes" },
+    { "type": "bullet" }
+  ]
+}

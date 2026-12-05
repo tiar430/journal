@@ -1,0 +1,16 @@
+{
+  "id": "healthy-habits",
+  "title": "Healthy habits",
+  "description": "Six small habits to tick today.",
+  "tags": ["habit", "health", "daily"],
+  "background": "Sage",
+  "pageTitle": "Habits, {{date:d MMM}}",
+  "blocks": [
+    { "type": "check", "text": "Water" },
+    { "type": "check", "text": "Fruit or vegetables" },
+    { "type": "check", "text": "20 minutes moving" },
+    { "type": "check", "text": "Time outside" },
+    { "type": "check", "text": "Screens off before bed" },
+    { "type": "check", "text": "In bed on time" }
+  ]
+}

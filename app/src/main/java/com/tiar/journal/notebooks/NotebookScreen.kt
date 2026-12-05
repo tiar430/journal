@@ -25,10 +25,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tiar.journal.JournalApp
+import com.tiar.journal.data.repo.CoverStyle
 import com.tiar.journal.data.repo.Notebook
 import com.tiar.journal.data.repo.NotebookRepository
 import com.tiar.journal.data.repo.PageRepository
@@ -55,6 +58,7 @@ import com.tiar.journal.designsystem.PillButton
 import com.tiar.journal.designsystem.Pressable
 import com.tiar.journal.designsystem.Space
 import com.tiar.journal.photos.PhotoImage
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -79,6 +83,11 @@ class NotebookViewModel(
 	fun setLocked(locked: Boolean) {
 		viewModelScope.launch { notebooks.setLocked(notebookId, locked) }
 	}
+
+	fun update(title: String, cover: CoverStyle) {
+		viewModelScope.launch { notebooks.update(notebookId, title, cover) }
+	}
+	suspend fun delete() = notebooks.delete(notebookId)
 }
 
 // One notebook opened: its cover color, its name and its pages, newest first.
@@ -102,6 +111,7 @@ fun NotebookScreen(
     val activity = LocalActivity.current
     val scope = rememberCoroutineScope()
     var notice by remember { mutableStateOf<String?>(null) }
+    var editing by rememberSaveable { mutableStateOf(false) }
 
     val book = notebook ?: return
     val list = pages ?: return
@@ -119,6 +129,18 @@ fun NotebookScreen(
     		if (lock.confirm(activity, book.id, if (lockNow) "Lock ${book.title}" else "Remove the lock")) {
     			viewModel.setLocked(lockNow)
     			notice = if (lockNow) "Locked. After a minute away it asks for your fingerprint again." else null
+    		}
+    	}
+    }
+
+    // Deleting a locked notebook asks for your fingerprint or screen lock first.
+    val deleteNotebook: () -> Unit = {
+    	scope.launch {
+    		val allowed = !book.locked ||
+    			(activity != null && app.container.lock.confirm(activity, book.id, "Delete ${book.title}"))
+    		if (allowed) {
+    			viewModel.delete()
+    			onBack()
     		}
     	}
     }
@@ -155,9 +177,9 @@ fun NotebookScreen(
                         Box(
                             modifier = Modifier
                                 .size(44.dp)
-                                .clickable(interactionSource = null, indication = null, onClick = toggleLock)
-                                .semantics { contentDescription = if (book.locked) "Remove lock" else "Lock notebook" },
-						contentAlignment = Alignment.CenterEnd,
+                                .clickable(interactionSource = null, indication = null) { editing = true }
+                                .semantics { contentDescription = "Edit notebook" },
+						contentAlignment = Alignment.Center,
                         ) {
                         	JournalIcon(
                         		if (book.locked) IconKind.Lock else IconKind.Unlock,
@@ -165,21 +187,45 @@ fun NotebookScreen(
                         		size = 22.dp,
                         	)
                         }
+                        DeleteNotebookButton(pageCount = list.size, onDelete = deleteNotebook)
 					}
-                    Spacer(Modifier.width(Space.md))
-                    Column(Modifier.weight(1f)) {
-						BasicText(book.title, style = type.display.copy(color = colors.ink), maxLines = 2, overflow = TextOverflow.Ellipsis)
-						BasicText(
-							text = if (list.size == 1) "1 page" else "${list.size} pages",
-							style = type.body.copy(color = colors.inkSoft),
-						)
+                    Spacer(Modifier.height(Space.md))
+                    if (editing) {
+                    	NewNotebookCard(
+                    		heading = "EDIT NOTEBOOK",
+                    		action = "Save",
+                    		initialTitle = book.title,
+                    		initialCover = book.cover,
+                    		onCreate = { title, cover ->
+                    			viewModel.update(title, cover)
+                    			editing = false
+                    		},
+                    		onCancel = { editing = false },
+                    	)
+                    } else {
+                    	Row(verticalAlignment = Alignment.CenterVertically) {
+                    		Box(
+                    			Modifier
+                    				.size(width = 6.dp, height = 44.dp)
+                    				.clip(RoundedCornerShape(3.dp))
+                    				.background(coverColors(book.cover).fill),
+                    		)
+                    		Spacer(Modifier.width(Space.md))
+                    		Column(Modifier.weight(1f)) {
+								BasicText(book.title, style = type.display.copy(color = colors.ink), maxLines = 2, overflow = TextOverflow.Ellipsis)
+								BasicText(
+									text = if (list.size == 1) "1 page" else "${list.size} pages",
+									style = type.body.copy(color = colors.inkSoft),
+								)
+                    		}
+                    	}
+                    	Spacer(Modifier.height(Space.xl))
+                    	PillButton(
+                        	text = "New page",
+                        	onClick = onNewPage,
+                        	modifier = Modifier.fillMaxWidth(),
+                    	)
                     }
-                    Spacer(Modifier.height(Space.xl))
-                    PillButton(
-                        text = "New page",
-                        onClick = onNewPage,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
                     notice?.let {
                     	Spacer(Modifier.height(Space.sm))
                     	BasicText(it, style = type.caption.copy(color = colors.inkSoft))
@@ -187,12 +233,51 @@ fun NotebookScreen(
                     Spacer(Modifier.height(Space.md))
                 }
             }
-
             items(list, key = { it.id }) { page ->
                 PageCard(page, onClick = { onOpenPage(page.id) }, modifier = Modifier.animateItem())
             }
         }
     }
+}
+
+// The first tap asks, the second tap deletes. After 3 seconds it stops asking.
+@Composable
+private fun DeleteNotebookButton(pageCount: Int, onDelete: () -> Unit) {
+	val colors = JournalTheme.colors
+	var asking by remember { mutableStateOf(false) }
+	LaunchedEffect(asking) {
+		if (asking) {
+			delay(3000)
+			asking = false
+		}
+	}
+	if (asking) {
+		val question = when (pageCount) {
+			0 -> "Delete notebook?"
+			1 -> "Delete with 1 page?"
+			else -> "Delete with $pageCount pages?"
+		}
+		Box(
+			modifier = Modifier
+				.clip(RoundedCornerShape(percent = 50))
+				.background(colors.rose.copy(alpha = 0.18f))
+				.clickable(interactionSource = null, indication = null, onClick = onDelete)
+				.padding(horizontal = Space.md, vertical = Space.sm)
+				.semantics { contentDescription = "Confirm delete notebook" },
+		) {
+			BasicText(question, style = JournalTheme.type.label.copy(color = colors.ink))
+		}
+	} else {
+		Box(
+			modifier = Modifier
+				.size(44.dp)
+				.clickable(interactionSource = null, indication = null) { asking = true }
+				.semantics { contentDescription = "Delete notebook" },
+				contentAlignment = Alignment.CenterEnd,
+		) {
+			JournalIcon(IconKind.Trash, colors.inkSoft, size = 22.dp)
+		}
+	}
 }
 
 @Composable

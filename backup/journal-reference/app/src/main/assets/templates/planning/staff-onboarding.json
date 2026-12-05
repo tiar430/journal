@@ -1,0 +1,17 @@
+{
+  "id": "staff-onboarding",
+  "title": "Staff onboarding",
+  "description": "A checklist for a new team member's first week.",
+  "tags": ["work", "team", "hiring"],
+  "background": "Ruled",
+  "pageTitle": "Onboarding, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "New team member" },
+    { "type": "text" },
+    { "type": "check", "text": "Accounts and access" },
+    { "type": "check", "text": "Tour and introductions" },
+    { "type": "check", "text": "Tools and systems" },
+    { "type": "check", "text": "First task" },
+    { "type": "check", "text": "End of week check-in" }
+  ]
+}

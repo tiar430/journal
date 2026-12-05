@@ -1,0 +1,22 @@
+{
+  "id": "recipe-card",
+  "title": "Recipe card",
+  "description": "Ingredients, steps and notes for one dish.",
+  "tags": ["recipe", "cooking", "food"],
+  "background": "Rose",
+  "pageTitle": "Recipe",
+  "blocks": [
+    { "type": "heading", "text": "Dish" },
+    { "type": "text" },
+    { "type": "heading", "text": "Serves" },
+    { "type": "text" },
+    { "type": "heading", "text": "Ingredients" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Steps" },
+    { "type": "text" },
+    { "type": "heading", "text": "Notes" },
+    { "type": "text" }
+  ]
+}

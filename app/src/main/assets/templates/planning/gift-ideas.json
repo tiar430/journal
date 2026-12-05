@@ -1,0 +1,18 @@
+{
+  "id": "gift-ideas",
+  "title": "Gift ideas",
+  "description": "One heading per person, with ideas you collect during the year.",
+  "tags": ["gifts", "list"],
+  "background": "Rose",
+  "pageTitle": "Gift ideas",
+  "blocks": [
+    { "type": "heading", "text": "Person" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Person" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Bought" },
+    { "type": "check" }
+  ]
+}

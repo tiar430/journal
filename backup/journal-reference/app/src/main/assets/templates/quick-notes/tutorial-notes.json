@@ -1,0 +1,20 @@
+{
+  "id": "tutorial-notes",
+  "title": "Tutorial notes",
+  "description": "Steps and commands from a video or guide, in the order you ran them.",
+  "tags": ["learning", "tech", "notes"],
+  "background": "Ruled",
+  "pageTitle": "Tutorial, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Tutorial" },
+    { "type": "text" },
+    { "type": "heading", "text": "Steps" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Commands to remember" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Problems and fixes" },
+    { "type": "bullet" }
+  ]
+}

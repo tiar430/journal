@@ -1,0 +1,20 @@
+{
+  "id": "character-sheet",
+  "title": "Character sheet",
+  "description": "Who a character is, what they want and what stops them.",
+  "tags": ["writing", "story", "character"],
+  "background": "Plain",
+  "pageTitle": "Character",
+  "blocks": [
+    { "type": "heading", "text": "Name" },
+    { "type": "text" },
+    { "type": "heading", "text": "Looks" },
+    { "type": "text" },
+    { "type": "heading", "text": "Wants" },
+    { "type": "text" },
+    { "type": "heading", "text": "Fears" },
+    { "type": "text" },
+    { "type": "heading", "text": "Secret" },
+    { "type": "text" }
+  ]
+}

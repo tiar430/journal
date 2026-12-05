@@ -1,0 +1,18 @@
+{
+  "id": "screen-reset",
+  "title": "Screen time reset",
+  "description": "A short plan to use your phone less for one day.",
+  "tags": ["screen", "digital", "habit"],
+  "background": "Sage",
+  "pageTitle": "Screen reset, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Apps to keep closed today" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Instead I will" },
+    { "type": "check", "text": "Read 10 pages" },
+    { "type": "check", "text": "Walk outside" },
+    { "type": "check", "text": "Call someone" },
+    { "type": "heading", "text": "How it went" },
+    { "type": "text" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "lecture-notes",
+  "extends": "study-notes",
+  "title": "Lecture notes",
+  "description": "Study notes on ruled paper, dated for the class.",
+  "tags": ["study", "class", "notes"],
+  "background": "Ruled",
+  "pageTitle": "Lecture, {{date:d MMM}}"
+}

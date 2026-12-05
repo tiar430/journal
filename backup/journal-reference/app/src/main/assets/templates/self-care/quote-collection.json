@@ -1,0 +1,13 @@
+{
+  "id": "quote-collection",
+  "title": "Quotes",
+  "description": "Lines you want to keep, with who said them.",
+  "tags": ["quotes", "collection"],
+  "background": "Rose",
+  "pageTitle": "Quotes",
+  "blocks": [
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" }
+  ]
+}

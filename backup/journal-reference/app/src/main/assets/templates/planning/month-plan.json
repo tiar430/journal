@@ -1,0 +1,24 @@
+{
+  "id": "month-plan",
+  "title": "Month plan",
+  "description": "Focus for the month, then one line of tasks for each of five weeks.",
+  "tags": ["monthly", "plan"],
+  "background": "Ruled",
+  "pageTitle": "{{date:MMMM yyyy}}",
+  "blocks": [
+    { "type": "heading", "text": "Focus this month" },
+    { "type": "text" },
+    { "type": "heading", "text": "Week 1" },
+    { "type": "check" },
+    { "type": "heading", "text": "Week 2" },
+    { "type": "check" },
+    { "type": "heading", "text": "Week 3" },
+    { "type": "check" },
+    { "type": "heading", "text": "Week 4" },
+    { "type": "check" },
+    { "type": "heading", "text": "Week 5" },
+    { "type": "check" },
+    { "type": "heading", "text": "Notes" },
+    { "type": "text" }
+  ]
+}

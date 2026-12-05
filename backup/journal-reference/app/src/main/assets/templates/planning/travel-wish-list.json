@@ -1,0 +1,16 @@
+{
+  "id": "travel-wish-list",
+  "title": "Travel wish list",
+  "description": "Places you want to see one day.",
+  "tags": ["travel", "wish", "list"],
+  "background": "Plain",
+  "pageTitle": "Places to go",
+  "blocks": [
+    { "type": "heading", "text": "Near" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Far" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Once in a lifetime" },
+    { "type": "bullet" }
+  ]
+}

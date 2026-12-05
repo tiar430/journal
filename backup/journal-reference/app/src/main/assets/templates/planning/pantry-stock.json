@@ -1,0 +1,18 @@
+{
+  "id": "pantry-stock",
+  "title": "Pantry stock",
+  "description": "What is running low and what to buy.",
+  "tags": ["home", "groceries", "list"],
+  "background": "Ruled",
+  "pageTitle": "Pantry, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Running low" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "heading", "text": "Out" },
+    { "type": "check" },
+    { "type": "heading", "text": "Plenty" },
+    { "type": "bullet" }
+  ]
+}

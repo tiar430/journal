@@ -1,0 +1,18 @@
+{
+  "id": "buy-or-wait",
+  "title": "Buy or wait",
+  "description": "Test a purchase before you make it.",
+  "tags": ["money", "decision", "shopping"],
+  "background": "Plain",
+  "pageTitle": "Buy or wait, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Item and price" },
+    { "type": "text" },
+    { "type": "heading", "text": "Do I need it or want it" },
+    { "type": "text" },
+    { "type": "heading", "text": "What I would give up for it" },
+    { "type": "text" },
+    { "type": "check", "text": "Wait 7 days" },
+    { "type": "check", "text": "Still want it" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "yoga-session",
+  "title": "Yoga session",
+  "description": "Poses in order and how your body felt after.",
+  "tags": ["yoga", "fitness"],
+  "background": "Rose",
+  "pageTitle": "Yoga, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Poses" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "After" },
+    { "type": "text" }
+  ]
+}

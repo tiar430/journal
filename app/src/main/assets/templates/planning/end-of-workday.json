@@ -1,0 +1,16 @@
+{
+  "id": "end-of-workday",
+  "title": "End of workday",
+  "description": "Close the day: what got done, what is open, the first task tomorrow.",
+  "tags": ["work", "evening", "daily"],
+  "background": "Rose",
+  "pageTitle": "Shutdown, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Done today" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Still open" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "First task tomorrow" },
+    { "type": "check" }
+  ]
+}

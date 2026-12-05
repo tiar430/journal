@@ -2,6 +2,7 @@ package com.tiar.journal.data.db
 
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.Transaction
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
@@ -27,4 +28,21 @@ interface NotebookDao {
 
 	@Insert
 	suspend fun insert(notebook: NotebookEntity)
+
+	@Query("UPDATE notebook SET title = :title, coverStyle = :cover, updatedAt = :now, dirty = 1 WHERE id = :id")
+	suspend fun update(id: String, title: String, cover: String, now: Long)
+
+	@Query("UPDATE notebook SET deletedAt = :now, updatedAt = :now, dirty = 1 WHERE id = :id")
+	suspend fun delete(id: String, now: Long)
+
+	// The pages of a deleted notebook go too, so the Calendar stops listing them.
+	@Query("UPDATE page SET deletedAt = :now, updatedAt = :now, dirty = 1 WHERE notebookId = :id AND deletedAt IS NULL")
+	suspend fun deletePagesOf(id: String, now: Long)
+
+	// The notebook and ites pages are deleted together or not at all.
+	@Transaction
+	suspend fun deleteWithPages(id: String, now: Long) {
+		deletePagesOf(id, now)
+		delete(id, now)
+	}
 }

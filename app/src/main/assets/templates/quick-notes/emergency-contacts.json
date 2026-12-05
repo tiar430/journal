@@ -1,0 +1,20 @@
+{
+  "id": "emergency-contacts",
+  "title": "Emergency contacts",
+  "description": "Numbers and details to find fast.",
+  "tags": ["home", "family", "safety"],
+  "background": "Plain",
+  "pageTitle": "Emergency contacts",
+  "blocks": [
+    { "type": "heading", "text": "Doctor" },
+    { "type": "text" },
+    { "type": "heading", "text": "Hospital" },
+    { "type": "text" },
+    { "type": "heading", "text": "Neighbor" },
+    { "type": "text" },
+    { "type": "heading", "text": "Insurance" },
+    { "type": "text" },
+    { "type": "heading", "text": "Utilities" },
+    { "type": "text" }
+  ]
+}

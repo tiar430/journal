@@ -1,0 +1,18 @@
+{
+  "id": "language-practice",
+  "title": "Language practice",
+  "description": "Words, phrases, one sentence of your own and the mistakes you fixed.",
+  "tags": ["language", "study", "practice"],
+  "background": "Plain",
+  "pageTitle": "Practice, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "New words" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Phrases" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "My sentence" },
+    { "type": "text" },
+    { "type": "heading", "text": "Mistakes fixed" },
+    { "type": "bullet" }
+  ]
+}

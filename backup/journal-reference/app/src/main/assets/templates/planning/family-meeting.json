@@ -1,0 +1,18 @@
+{
+  "id": "family-meeting",
+  "title": "Family meeting",
+  "description": "Topics, decisions and who does what.",
+  "tags": ["family", "meeting", "home"],
+  "background": "Dots",
+  "pageTitle": "Family meeting, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Topics" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Decisions" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Who does what" },
+    { "type": "check" },
+    { "type": "heading", "text": "Something fun planned" },
+    { "type": "text" }
+  ]
+}

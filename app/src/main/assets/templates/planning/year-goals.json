@@ -1,0 +1,25 @@
+{
+  "id": "year-goals",
+  "title": "Year goals",
+  "description": "Five areas of life, one goal each, and the first step for every goal.",
+  "tags": ["yearly", "goals"],
+  "background": "Plain",
+  "pageTitle": "Goals {{date:yyyy}}",
+  "blocks": [
+    { "type": "heading", "text": "Work" },
+    { "type": "text" },
+    { "type": "heading", "text": "Health" },
+    { "type": "text" },
+    { "type": "heading", "text": "Money" },
+    { "type": "text" },
+    { "type": "heading", "text": "People" },
+    { "type": "text" },
+    { "type": "heading", "text": "Learning" },
+    { "type": "text" },
+    { "type": "divider" },
+    { "type": "heading", "text": "First steps" },
+    { "type": "check" },
+    { "type": "check" },
+    { "type": "check" }
+  ]
+}

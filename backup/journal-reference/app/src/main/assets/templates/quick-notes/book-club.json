@@ -1,0 +1,18 @@
+{
+  "id": "book-club",
+  "title": "Book club notes",
+  "description": "Your thoughts and questions before the meeting.",
+  "tags": ["reading", "books", "club"],
+  "background": "Rose",
+  "pageTitle": "Book club, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Book" },
+    { "type": "text" },
+    { "type": "heading", "text": "What I liked" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "What I did not" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Questions for the group" },
+    { "type": "bullet" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "joy-list",
+  "title": "Joy list",
+  "description": "Small things that make you happy, to come back to on a hard day.",
+  "tags": ["joy", "list", "self-care"],
+  "background": "Rose",
+  "pageTitle": "Joy list",
+  "blocks": [
+    { "type": "heading", "text": "Free" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Under 5 minutes" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "With people" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Alone" },
+    { "type": "bullet" }
+  ]
+}

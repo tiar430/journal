@@ -1,0 +1,19 @@
+{
+  "id": "blog-post",
+  "title": "Blog post draft",
+  "description": "Title, outline and draft for one post.",
+  "tags": ["blog", "writing", "content"],
+  "background": "Ruled",
+  "pageTitle": "Post, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Title" },
+    { "type": "text" },
+    { "type": "heading", "text": "Outline" },
+    { "type": "bullet" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Draft" },
+    { "type": "text" },
+    { "type": "check", "text": "Edit" },
+    { "type": "check", "text": "Publish" }
+  ]
+}

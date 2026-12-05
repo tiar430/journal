@@ -1,0 +1,16 @@
+{
+  "id": "doctor-visit",
+  "title": "Doctor visit",
+  "description": "Questions before, answers during, next steps after.",
+  "tags": ["health", "doctor", "appointment"],
+  "background": "Plain",
+  "pageTitle": "Doctor, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Questions to ask" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "What the doctor said" },
+    { "type": "text" },
+    { "type": "heading", "text": "Next steps" },
+    { "type": "check" }
+  ]
+}

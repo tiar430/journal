@@ -1,0 +1,26 @@
+{
+  "id": "meal-plan",
+  "title": "Meal plan",
+  "description": "Meals for each day of the week and a shopping list.",
+  "tags": ["meals", "food", "weekly"],
+  "background": "Ruled",
+  "pageTitle": "Meals, week {{week}}",
+  "blocks": [
+    { "type": "heading", "text": "{{weekday:1}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:2}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:3}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:4}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:5}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:6}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "{{weekday:7}}" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Shopping list" },
+    { "type": "check" }
+  ]
+}

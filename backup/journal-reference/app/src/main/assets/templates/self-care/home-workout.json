@@ -1,0 +1,17 @@
+{
+  "id": "home-workout",
+  "title": "Home workout",
+  "description": "A circuit with no equipment. Repeat three rounds.",
+  "tags": ["workout", "fitness", "home"],
+  "background": "Grid",
+  "pageTitle": "Home workout, {{date:d MMM}}",
+  "blocks": [
+    { "type": "check", "text": "20 squats" },
+    { "type": "check", "text": "10 push-ups" },
+    { "type": "check", "text": "20 lunges" },
+    { "type": "check", "text": "30 second plank" },
+    { "type": "check", "text": "20 jumping jacks" },
+    { "type": "heading", "text": "Rounds done" },
+    { "type": "text" }
+  ]
+}

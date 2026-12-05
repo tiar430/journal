@@ -1,0 +1,18 @@
+{
+  "id": "music-practice",
+  "title": "Music practice",
+  "description": "Piece, minutes played and what to fix.",
+  "tags": ["music", "practice"],
+  "background": "Dots",
+  "pageTitle": "Practice, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Piece" },
+    { "type": "text" },
+    { "type": "heading", "text": "Minutes" },
+    { "type": "text" },
+    { "type": "heading", "text": "Sounded good" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Fix next time" },
+    { "type": "bullet" }
+  ]
+}

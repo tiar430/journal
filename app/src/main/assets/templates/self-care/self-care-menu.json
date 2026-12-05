@@ -1,0 +1,18 @@
+{
+  "id": "self-care-menu",
+  "title": "Self-care menu",
+  "description": "Choices sorted by how much time you have.",
+  "tags": ["self-care", "list"],
+  "background": "Sage",
+  "pageTitle": "Self-care menu",
+  "blocks": [
+    { "type": "heading", "text": "5 minutes" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "30 minutes" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "An afternoon" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "A whole day" },
+    { "type": "bullet" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "one-on-one",
+  "title": "One-on-one",
+  "description": "A meeting with your manager or a team member: wins, problems, next steps.",
+  "tags": ["work", "meeting", "people"],
+  "background": "Plain",
+  "pageTitle": "1:1, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "With" },
+    { "type": "text" },
+    { "type": "heading", "text": "Wins" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Problems" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Feedback" },
+    { "type": "text" },
+    { "type": "heading", "text": "Next steps" },
+    { "type": "check" }
+  ]
+}

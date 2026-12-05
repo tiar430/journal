@@ -1,0 +1,18 @@
+{
+  "id": "run-log",
+  "title": "Run log",
+  "description": "Distance, time and how the run felt.",
+  "tags": ["running", "fitness", "tracker"],
+  "background": "Grid",
+  "pageTitle": "Run, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Distance" },
+    { "type": "text" },
+    { "type": "heading", "text": "Time" },
+    { "type": "text" },
+    { "type": "heading", "text": "Route" },
+    { "type": "text" },
+    { "type": "heading", "text": "How it felt" },
+    { "type": "text" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "shift-handover",
+  "title": "Shift handover",
+  "description": "What the next shift needs to know.",
+  "tags": ["work", "retail", "handover"],
+  "background": "Dots",
+  "pageTitle": "Handover, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Done this shift" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Pending" },
+    { "type": "check" },
+    { "type": "heading", "text": "Problems" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "For the next shift" },
+    { "type": "text" }
+  ]
+}

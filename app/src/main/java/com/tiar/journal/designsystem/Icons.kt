@@ -25,6 +25,7 @@ enum class IconKind {
 	Bullet,
 	Calendar,
 	Divider,
+	Edit,
 	Grip,
 	Lock,
 	Notebook,
@@ -246,6 +247,20 @@ fun JournalIcon(
 			IconKind.Search -> {
 				drawCircle(tint, radius = u(6.5f), center = Offset(u(10.5f), u(10.5f)), style = outline)
 				drawLine(tint, Offset(u(15.5f), u(15.5f)), Offset(u(20f), u(20f)), width, StrokeCap.Round)
+			}
+
+			IconKind.Edit -> {
+				// A pencil at 45 degrees, its tip at the lower left.
+				val pencil = Path().apply {
+					moveTo(u(4.5f), u(19.5f))
+					lineTo(u(5.5f), u(15f))
+					lineTo(u(15.5f), u(5f))
+					lineTo(u(19f), u(8.5f))
+					lineTo(u(9f), u(18.5f))
+					close()
+				}
+				drawPath(pencil, tint, style = outline)
+				drawLine(tint, Offset(u(13f), u(7.5f)), Offset(u(16.5f), u(11f)), width, StrokeCap.Round)
 			}
 		}
 	}

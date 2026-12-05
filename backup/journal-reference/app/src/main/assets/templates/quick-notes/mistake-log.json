@@ -1,0 +1,18 @@
+{
+  "id": "mistake-log",
+  "title": "Mistake log",
+  "description": "Wrong answers, the right answer and why. Read it before the exam.",
+  "tags": ["study", "exam", "learning"],
+  "background": "Ruled",
+  "pageTitle": "Mistakes, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Question" },
+    { "type": "text" },
+    { "type": "heading", "text": "My answer" },
+    { "type": "text" },
+    { "type": "heading", "text": "Correct answer" },
+    { "type": "text" },
+    { "type": "heading", "text": "Why" },
+    { "type": "text" }
+  ]
+}

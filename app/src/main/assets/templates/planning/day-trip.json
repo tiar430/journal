@@ -1,0 +1,18 @@
+{
+  "id": "day-trip",
+  "title": "Day trip",
+  "description": "Leave time, plan, food and the way home.",
+  "tags": ["travel", "trip", "daily"],
+  "background": "Sage",
+  "pageTitle": "Day trip, {{date:d MMM}}",
+  "blocks": [
+    { "type": "heading", "text": "Leave at" },
+    { "type": "text" },
+    { "type": "heading", "text": "Plan" },
+    { "type": "bullet" },
+    { "type": "heading", "text": "Bring" },
+    { "type": "check" },
+    { "type": "heading", "text": "Back by" },
+    { "type": "text" }
+  ]
+}
