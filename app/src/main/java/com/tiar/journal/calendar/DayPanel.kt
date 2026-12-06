@@ -23,12 +23,16 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -63,6 +67,8 @@ fun DayPanel(
     onOpenPage: (String) -> Unit,
     onWritePage: () -> Unit,
     modifier: Modifier = Modifier,
+    newTask: Boolean = false,
+    onNewTaskShown: () -> Unit = {},
 ) {
     val colors = JournalTheme.colors
     val type = JournalTheme.type
@@ -71,7 +77,7 @@ fun DayPanel(
             date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault())),
             style = type.title.copy(color = colors.ink),
         )
-        QuickAdd(onAdd)
+        QuickAdd(onAdd, newTask, onNewTaskShown)
         Spacer(Modifier.height(Space.xs))
 
         val items = content?.items.orEmpty()
@@ -98,7 +104,11 @@ fun DayPanel(
 
 // Task or Event, then a line to type in. "9:30 Dentist" adds a time.
 @Composable
-private fun QuickAdd(onAdd: (AgendaKind, String) -> Boolean) {
+private fun QuickAdd(
+	onAdd: (AgendaKind, String) -> Boolean,
+	newTask: Boolean,
+	onNewTaskShown: () -> Unit,
+) {
     val colors = JournalTheme.colors
     val type = JournalTheme.type
     val state = rememberTextFieldState()
@@ -106,6 +116,16 @@ private fun QuickAdd(onAdd: (AgendaKind, String) -> Boolean) {
     val kind = AgendaKind.valueOf(kindName)
     val submit = { if (onAdd(kind, state.text.toString())) state.clearText() }
     val shape = RoundedCornerShape(16.dp)
+    val focus = remember { FocusRequester() }
+
+    // New task from the quick actions: Task is chosen and the cursor waits in the field.
+    LaunchedEffect(newTask) {
+    	if (newTask) {
+    		kindName = AgendaKind.Task.name
+    		focus.requestFocus()
+    		onNewTaskShown()
+    	}
+    }
 
     Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
         AgendaKind.entries.forEach { choice ->
@@ -125,6 +145,7 @@ private fun QuickAdd(onAdd: (AgendaKind, String) -> Boolean) {
             state = state,
             modifier = Modifier
                 .weight(1f)
+                .focusRequester(focus)
                 .padding(vertical = Space.md)
                 .semantics { contentDescription = "New ${kind.name.lowercase()}" },
             textStyle = type.body.copy(color = colors.ink),

@@ -25,16 +25,20 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.tiar.journal.JournalApp
 import com.tiar.journal.calendar.CalendarScreen
 import com.tiar.journal.designsystem.Motion
 import com.tiar.journal.designsystem.PaperSurface
@@ -48,6 +52,7 @@ import com.tiar.journal.notebooks.NotebooksScreen
 import com.tiar.journal.templates.TemplatePickerScreen
 import com.tiar.journal.templates.TemplatePreviewScreen
 import com.tiar.journal.templates.TemplatesScreen
+import kotlinx.coroutines.launch
 
 private val BarHeight = 68.dp
 private val RailWidth = 76.dp
@@ -58,7 +63,18 @@ private val RailHeight = 380.dp
 fun AppShell() {
     val backStack = rememberNavBackStack(TodayRoute)
     var actionsOpen by rememberSaveable { mutableStateOf(false) }
+    // True from New task until the Calendar has put the cursor in its field.
+    var newTaskRequest by rememberSaveable { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
+    val app = LocalContext.current.applicationContext as JournalApp
+    val quick = viewModel {
+    	QuickActionsViewModel(
+    		app.container.notebooks,
+    		app.container.pages,
+    		app.container.templates
+    	)
+    }
+    val scope = rememberCoroutineScope()
     // The open tab is the top-level route nearest the top of the stack, so a notebook
     // or a page opened from Notebooks keeps the Notebooks tab selected.
     val current = backStack.asReversed()
@@ -77,6 +93,29 @@ fun AppShell() {
             // Tapping the open tab again goes back to its first screen.
             while (backStack.size > 1 && backStack.last() != item.route) backStack.removeLastOrNull()
         }
+    }
+
+    val onQuickAction: (QuickAction) -> Unit = { action ->
+    	actionsOpen = false
+    	scope.launch {
+    		val openNotebook = backStack.asReversed().firstNotNullOfOrNull { (it as? NotebookRoute)?.notebookId }
+    		when (action) {
+    			QuickAction.NewTask -> {
+    				select(TopLevel.Calendar)
+    				newTaskRequest = true
+    			}
+    			QuickAction.NewPage, QuickAction.BrainDump -> {
+    				val notebookId = quick.targetNotebook(openNotebook)
+    				when {
+    					notebookId == null -> select(TopLevel.Notebooks)
+    					action == QuickAction.NewPage -> backStack.add(TemplatePickerRoute(notebookId))
+    					else -> quick.brainDump(notebookId)?.let { id ->
+    						backStack.add(PageRoute(id))
+    					}
+    				}
+    			}
+    		}
+    	}
     }
 
     PaperSurface(Modifier.fillMaxSize()) {
@@ -98,6 +137,8 @@ fun AppShell() {
                         CalendarScreen(
                         	contentPadding = screenPadding,
                         	onOpenPage = { id -> backStack.add(PageRoute(id)) },
+                        	newTask = newTaskRequest,
+                        	onNewTaskShown = { newTaskRequest = false },
                         )
                     }
                     entry<NotebooksRoute> {
@@ -160,7 +201,7 @@ fun AppShell() {
             QuickActionsLayer(
                 open = actionsOpen,
                 onDismiss = { actionsOpen = false },
-                onAction = { actionsOpen = false },
+                onAction = onQuickAction,
                 menuModifier = if (wide) {
                     Modifier
                         .align(Alignment.CenterStart)

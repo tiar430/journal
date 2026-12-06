@@ -23,6 +23,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -43,7 +44,12 @@ import java.time.LocalDate
 
 // The Calendar tab: the month on top and the chosen day below, or side by side on a wide screen.
 @Composable
-fun CalendarScreen(contentPadding: PaddingValues, onOpenPage: (String) -> Unit) {
+fun CalendarScreen(
+	contentPadding: PaddingValues,
+	onOpenPage: (String) -> Unit,
+	newTask: Boolean = false,
+	onNewTaskShown: () -> Unit = {},
+) {
     val app = LocalContext.current.applicationContext as JournalApp
     val viewModel = viewModel {
         CalendarViewModel(app.container.calendar, app.container.notebooks, app.container.pages, app.container.templates)
@@ -58,6 +64,11 @@ fun CalendarScreen(contentPadding: PaddingValues, onOpenPage: (String) -> Unit) 
     val today = remember { LocalDate.now() }
     var notice by remember { mutableStateOf<String?>(null) }
     var pendingReminder by remember { mutableStateOf<AgendaItem?>(null) }
+
+    // New task from the quick actions: the task goes on today.
+    LaunchedEffect(newTask) {
+    	if (newTask) viewModel.select(today)
+    }
 
     val context = LocalContext.current
     val remind: (AgendaItem) -> Unit = { item ->
@@ -111,6 +122,8 @@ fun CalendarScreen(contentPadding: PaddingValues, onOpenPage: (String) -> Unit) 
                 onReminder = onReminder,
                 onOpenPage = onOpenPage,
                 onWritePage = writePage,
+                newTask = newTask,
+                onNewTaskShown = onNewTaskShown,
             )
             notice?.let {
                 Spacer(Modifier.height(Space.sm))
