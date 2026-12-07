@@ -179,7 +179,16 @@ fun NotebookScreen(
                                 .size(44.dp)
                                 .clickable(interactionSource = null, indication = null) { editing = true }
                                 .semantics { contentDescription = "Edit notebook" },
-						contentAlignment = Alignment.Center,
+							contentAlignment = Alignment.Center,
+                        ) {
+                        	JournalIcon(IconKind.Edit, colors.ink, size = 22.dp)
+                        }
+                        Box(
+                        	modifier = Modifier
+                        		.size(44.dp)
+                        		.clickable(interactionSource = null, indication = null, onClick = toggleLock)
+                        		.semantics { contentDescription = if (book.locked) "Remove lock" else "Lock notebook" },
+                        	contentAlignment = Alignment.Center,
                         ) {
                         	JournalIcon(
                         		if (book.locked) IconKind.Lock else IconKind.Unlock,
